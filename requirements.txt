@@ -1,0 +1,6 @@
+numpy>=1.24.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+jupyter>=1.0.0
+# Optional GPU acceleration (only required by src/vlad/cuda_rd.py for now):
+# cupy-cuda12x
