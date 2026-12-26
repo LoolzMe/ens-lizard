@@ -1,0 +1,352 @@
+\documentclass{article}
+\usepackage{graphicx}
+\graphicspath{{../}}
+\usepackage{mathtools} % loads amsmath automatically
+\mathtoolsset{showonlyrefs}
+\usepackage{amssymb, physics}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings, calc, positioning}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+\bibliographystyle{apsrev4-2}
+
+\title{Numerical Project: Lizard}
+\author{Artem Knyazev and Vladyslav Tysiachnyi}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\section{Three-dimensional reaction--diffusion on trenched lizard skin}
+\label{sec:rd3d_main}
+
+Adult ocellated lizards display a labyrinth of black and green hexagonal scales, where each scale is nearly monochromatic rather than split by a continuous stripe \cite{manukyan2017}. Following Fofonjka and Milinkovitch \cite{fofonjka2021}, we test whether skin geometry alone turns a continuous Turing pattern into discrete binary scales by solving a three-dimensional reaction--diffusion (RD) model on a lattice of hexagonal prisms whose inter-scale borders are thinner ($h_p$) than the scale centers ($h$), tracking the steady state from $h_p/h = 1.0$ down to $0.1$.
+
+\subsection{Governing equations and numerical scheme}
+\label{subsec:rd3d_model}
+
+We evolve three coupled concentration fields $u, v, w$ adapted from the three-component pigment model of Nakamasu \textit{et al.} \cite{nakamasu2009,manukyan2017}:
+\begin{align}
+\partial_t u &= F(v,w) - c_u u + D_u \nabla^2 u, \label{eq:rd3d_u} \\
+\partial_t v &= G(u) - c_v v + D_v \nabla^2 v, \label{eq:rd3d_v} \\
+\partial_t w &= H(u,v) - c_w w + D_w \nabla^2 w, \label{eq:rd3d_w}
+\end{align}
+where the production terms are piecewise linear and clipped to $[0, 0.5]$:
+\begin{equation}
+F = \operatorname{clip}(-0.04v - 0.056w + 0.382),\quad
+G = \operatorname{clip}(-0.05u + 0.25),\quad
+H = \operatorname{clip}(0.016u - 0.03v + 0.24),
+\label{eq:rd3d_fgh}
+\end{equation}
+with decay rates $(c_u, c_v, c_w) = (0.02, 0.025, 0.06)$ and diffusion coefficients $(D_u, D_v, D_w) = (1.125, 1.125, 13.5)$. Here $u$ and $v$ mutually inhibit each other, while the fast-diffusing species $w$ ($D_w = 12 D_u$) acts as a long-range inhibitor. We map local concentrations to skin color via the bounded greenness
+\begin{equation}
+g = \operatorname{clip}\!\left(\frac{v - u}{v + u} + \frac{1}{2},\; 0,\; 1\right),
+\label{eq:rd3d_green}
+\end{equation}
+so that $g = 0$ is black and $g = 1$ is green.
+
+We discretize Eqs.~\eqref{eq:rd3d_u}--\eqref{eq:rd3d_w}\noeqref{eq:rd3d_v} in single precision (\texttt{float32}) on a GPU using a 7-point Cartesian Laplacian with spacing $\varepsilon = 1.6$ and explicit Forward Euler time step $\Delta t = 0.02$. Lateral boundaries in $(x, y)$ are periodic, whereas the bottom surface ($z = 0$), the local top surface ($z = h(x, y)$), and the exposed vertical trench walls obey no-flux boundary conditions (enforced by replacing any neighbor in the air gap with the center voxel value). Following Ref.~\cite{fofonjka2021}, we monitor the maximum node-wise update $|\Delta u| + |\Delta v| + |\Delta w|$ against a $10^{-7}$--$5\times 10^{-7}$ stopping threshold (capped at $3 \times 10^5$ steps). \textit{Note:} near the green peak ($v \approx 8.9$), one unit in the last place in \texttt{float32} is $9.5 \times 10^{-7}$, so converged states either freeze at $0$ or settle onto the single-precision rounding floor ($\sim 1.7 \times 10^{-6}$).
+
+\subsection{Flat-slab control, Turing dispersion, and stability}
+\label{subsec:rd3d_linear}
+
+As a control, we first run a flat slab ($h_p/h = 1.0$) on $300 \times 300 \times 10$ voxels ($480 \times 480 \times 16$ spatial units), initialized at the homogeneous equilibrium $(u_0, v_0, w_0) = (3.305, 3.390, 3.188)$ with $\pm 1\%$ random noise. At steady state, the top ($z = h$) and bottom ($z = 0$) views are identical smooth labyrinths, and the $z$--$x$ cross-section consists of vertical columns with no $z$-variation.
+
+To see why $z$-variation vanishes and to check our discretization, we linearize Eqs.~\eqref{eq:rd3d_u}--\eqref{eq:rd3d_w} around $(u_0, v_0, w_0)$, where $F, G, H$ lie strictly inside $(0, 0.5)$, giving the Fourier growth matrix $\mathbf{J}(\mathbf{k}) = \mathbf{J}_{\mathrm{react}} + \lambda(\mathbf{k})\mathbf{D}$ \cite{turing1952,murray2003}. For a one-dimensional wave of wavenumber $k$, the largest real eigenvalue $\sigma_{\max}(k)$ is negative at $k = 0$ ($\sigma(0) \approx -0.012$), positive across the unstable Turing band $k \in [0.03, 0.13]$, and peaks at $k_{\mathrm{peak}} = 0.0729\text{ rad/unit}$ with $\sigma_{\max} = 0.00552\text{ time}^{-1}$ (Fig.~\ref{fig:rd3d_stability}). That peak sets a stripe wavelength $\Lambda = 2\pi / k_{\mathrm{peak}} \approx 86.2$ units, matching the flat-slab pattern. Because the skin thickness is only $h = 16 \ll \Lambda$, the lowest non-uniform vertical mode has $k_z = \pi/h \approx 0.20 > 0.13$, so vertical diffusion damps out all initial $z$-noise.
+
+Coarsening the paper's grid ($\varepsilon = 0.9, \Delta t = 0.01$) to $(\varepsilon = 1.6, \Delta t = 0.02)$ leaves this Turing peak unchanged ($k_{\mathrm{peak}} = 0.0729$, $\Lambda = 86.2$, still resolved by $\sim 54$ voxels per wavelength). For high-frequency numerical stability, we evaluate the amplification matrix $\mathbf{G}(\mathbf{k}) = \mathbf{I} + \Delta t\,\mathbf{J}(\mathbf{k})$ along the worst-case 3D diagonal checkerboard mode ($k_x = k_y = k_z = k \le \pi/\varepsilon$), where $\lambda_{3D}(k) = -(12/\varepsilon^2)\sin^2(k\varepsilon/2)$ \cite{leveque2007}. Preventing oscillatory blow-up of the fast diffuser $w$ at the Nyquist limit $k_{\mathrm{Nyq}} = \pi/\varepsilon$ requires the 3D diffusion number to satisfy
+\begin{equation}
+\mu_w = \frac{D_w \Delta t}{\varepsilon^2} \le \frac{1}{6} \approx 0.1667,
+\label{eq:rd3d_cfl}
+\end{equation}
+with Nyquist factor $G_w(k_{\mathrm{Nyq}}) \approx 1 - \Delta t(c_w + 12 D_w / \varepsilon^2)$. Under Eq.~\eqref{eq:rd3d_cfl}, the paper's step sits right on the diffusion boundary ($\mu_w = 0.1667$, $|G_w(k_{\mathrm{Nyq}})| = 1.001$), whereas our GPU grid stays safely damped ($\mu_w = 0.1055$, $|G_w(k_{\mathrm{Nyq}})| = 0.267$). Meanwhile, low-$k$ Turing modes grow under the Lax--Richtmyer bound $|G| \le 1 + \sigma_{\max}\Delta t$ until the $[0, 0.5]$ clipping in Eq.~\eqref{eq:rd3d_fgh} saturates the amplitude.
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=0.75\linewidth]{figures/vlad/01_flat_slab_fig2bc.png}
+%   \caption{Flat-slab control ($h_p/h = 1.0$, $300 \times 300 \times 10$ voxels, $\varepsilon = 1.6$). Top and bottom views are identical, and concentrations show no variation along $z$.}
+%   \label{fig:rd3d_flat}
+% \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/01_stability_gpu_eps16.png}
+  \caption{Linear Turing dispersion $\sigma_{\max}(k)$ (left) and 3D diagonal Von Neumann spectrum $\rho(\mathbf{G}_{3D})$ (right) for $\varepsilon = 1.6$, $\Delta t = 0.02$.}
+  \label{fig:rd3d_stability}
+\end{figure}
+
+\subsection{Trenched hexagonal scales and transition to a binary automaton}
+\label{subsec:rd3d_sweep}
+
+To introduce skin thickness variation, we tile a $250 \times 250 \times 10$ domain ($400 \times 400 \times 16$ spatial units) with hexagonal prisms of center-to-center spacing $d = 18\varepsilon = 28.8$ units. Inside each prism the thickness is $h = 10$ layers; along the border trench of width $2.2$ voxels between prisms, the thickness drops to $h_p \in \{1, \dots, 10\}$ layers (Fig.~\ref{fig:rd3d_hp03}). To avoid hysteresis from sequential continuation, every value of $h_p/h$ is initialized independently by assigning each prism randomly to the green $(1.2, 6.6, 2.3)$ or black $(5.3, 0.92, 4.0)$ state plus $\pm 1\%$ noise, matching Ref.~\cite{fofonjka2021}.
+
+We quantify scale monochromaticity with the prism homogeneity error \cite{fofonjka2021},
+\begin{equation}
+\bar{E} = \frac{1}{N_p}\sum_{p=1}^{N_p} \min\!\big(g_p,\; 1 - g_p\big),
+\label{eq:rd3d_error}
+\end{equation}
+where $g_p$ is the mean greenness of Eq.~\eqref{eq:rd3d_green} inside prism $p$, evaluated over the full 3D prism ($\bar{E}_{3D}$), the visible top layer ($\bar{E}_{\mathrm{top}}$), or the unbroken basal layer ($\bar{E}_{\mathrm{bot}}$). A value $\bar{E} = 0$ indicates that every scale is purely green or purely black.
+
+Evaluating Eq.~\eqref{eq:rd3d_error} across the independent $h_p/h$ sweep reveals two regimes (Fig.~\ref{fig:rd3d_sweep}). For $h_p/h \le 0.5$, the visible top surface sits on a flat zero plateau ($\bar{E}_{\mathrm{top}} \le 10^{-4}$): air trenches isolate the upper part of each prism and lock every scale to a single color, even while the continuous basal layer ($z = 0$) stays blurred across borders ($\bar{E}_{\mathrm{bot}}$ rises smoothly from $0.012$ to $0.128$). Above $h_p/h = 0.5$, $\bar{E}_{\mathrm{top}}$ lifts off cleanly and climbs to $0.128$ at $h_p/h = 1.0$, where all three curves meet because $z$-variation vanishes. In this transition window ($h_p/h \in [0.6, 0.8]$), unpinned domain walls also drift slowly, leaving residuals near $10^{-4}$ at $3 \times 10^5$ steps without noticeably shifting $\bar{E}$ or $C(r)$.
+
+To inspect the shift into a discrete cellular-automaton regime directly, we assign each interior scale a top-view spin $S_p = 2 g_{p,\mathrm{top}} - 1 \in [-1, 1]$ and compute the spin distribution $P(S_p)$ and radial pair correlation $C(r) = \langle (S_p - \bar{S})(S_q - \bar{S}) \rangle_r / \operatorname{Var}(S)$ versus distance $r$ in scale diameters (Fig.~\ref{fig:rd3d_ca_trans}). At $h_p/h = 1.0$ and $0.8$, $P(S_p)$ keeps broad weight across $(-1, 1)$ because stripes cut through scales. At $h_p/h = 0.2$ and $0.1$, $P(S_p)$ collapses onto two sharp spikes at $S_p = \pm 1$ ($\approx 58\%$ black and $42\%$ green at $h_p/h = 0.1$).
+
+Notice that $C(r)$ also flips sign at $r \approx 1$. Why? On thick skin ($h_p/h = 0.8, 1.0$), wide stripes span several scales, so touching neighbors tend to share a color ($C(1) \approx +0.25$) and $C(r)$ dips near $r \approx 2.2$ scale diameters. On thin trenches ($h_p/h = 0.1, 0.2$), restricted inter-scale diffusion shrinks the pattern wavelength until adjacent scales alternate: at $h_p/h = 0.1$, $C(r)$ drops directly to $-0.29$ at $r \approx 1$ and recovers near $r \approx 2$, matching a 1-scale-wide labyrinth.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/01_trenched_hp03_fig2ef.png}
+  \caption{Trenched 3D simulation at $h_p/h = 0.3$: monochromatic hexagonal scales on top, continuous blurred pattern at $z = 0$, concentration profiles with min--max $z$-bands, and $z$--$x$ trench cross-section.}
+  \label{fig:rd3d_hp03}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/vlad/01_hp_homogeneity_sweep.png}
+  \caption{Homogeneity errors $\bar{E}_{3D}$, $\bar{E}_{\mathrm{top}}$, and $\bar{E}_{\mathrm{bot}}$ across $h_p/h \in [0.1, 1.0]$ from independent runs, with top views at $h_p/h = 0.2, 0.5, 1.0$.}
+  \label{fig:rd3d_sweep}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/01_ca_transition_spin_corr.png}
+  \caption{Scale spin distribution $P(S_p)$ (left) and radial scale-scale correlation $C(r)$ (right) for $h_p/h \in \{0.1, 0.2, 0.8, 1.0\}$, showing binary spin snapping and wavelength shortening.}
+  \label{fig:rd3d_ca_trans}
+\end{figure}
+\section{Reduction from three-dimensional trenches to a hexagonal scale graph}
+\label{sec:drd_main}
+
+The 3D solver shows that thin inter-scale trenches ($h_p \ll h$) lock each visible scale to a single color, yet it still evolves hundreds of thousands of voxels with $\Delta t = 0.02$. Once concentrations become nearly uniform inside each prism, we can replace every 3D scale by a single node $(U_i, V_i, W_i)$, reducing the PDE to a 2D discrete reaction--diffusion (dRD) model on a hexagonal graph \cite{manukyan2017}. This reduced model runs orders of magnitude faster on a CPU while retaining the exact chemical reactions.
+
+\subsection{Derivation and physical meaning of the Laplacian eigenvalues}
+\label{subsec:drd_derivation}
+
+To derive the reduced equations, we integrate the 3D PDE for $u$ over the volume $\Omega_i$ of one hexagonal prism (center-to-center spacing $d$, side length $S = d/\sqrt{3}$, area $A_{\mathrm{hex}} = \frac{\sqrt{3}}{2} d^2$, height $h$, and volume $V = A_{\mathrm{hex}} h$) and apply Gauss's divergence theorem:
+\begin{equation}
+\frac{d\bar{u}_i}{dt} = \overline{F(v,w) - c_u u}_i + \frac{D_u}{V} \sum_{j \in \mathcal{N}(i)} \int_{\Gamma_{ij}} (\nabla u \cdot \mathbf{n}_{ij})\,dA.
+\label{eq:drd_gauss}
+\end{equation}
+Because the top, bottom, and air-exposed trench walls are no-flux ($\nabla u \cdot \mathbf{n} = 0$), flux crosses $\partial\Omega_i$ only through the six thin bottom bridges $\Gamma_{ij}$, each of area $S h_p$. When $h_p \ll h$, two approximations simplify Eq.~\eqref{eq:drd_gauss}. First, $u, v, w$ are nearly uniform inside prism $i$, so the reaction average reduces to the pointwise reaction $F(V_i, W_i) - c_u U_i$ with all reaction constants unchanged. Second, Fick's law across a bridge of effective path length $T_{\mathrm{eff}}$ (trench width plus vertical pinch resistance) gives $\nabla u \cdot \mathbf{n}_{ij} \approx (U_j - U_i)/T_{\mathrm{eff}}$. Substituting $V = \frac{\sqrt{3}}{2} d^2 h$ and $S = d/\sqrt{3}$ gives the hexagonal graph equation
+\begin{equation}
+\frac{d U_i}{dt} = F(V_i, W_i) - c_u U_i + D_u^d (L_{\mathrm{hex}}\mathbf{U})_i, \qquad D_u^d = \alpha D_u, \qquad \alpha = \frac{2}{3\,d\,T_{\mathrm{eff}}}\,\frac{h_p}{h},
+\label{eq:drd_ode}
+\end{equation}
+with identical equations for $V_i$ and $W_i$. Here $(L_{\mathrm{hex}}\mathbf{U})_i = \sum_{j \in \mathcal{N}(i)} (U_j - U_i)$ is the hexagonal graph Laplacian ($L_{\mathrm{hex}} = A - 6I$). Because $\alpha$ is purely geometric, it scales all three diffusion coefficients by the same factor; in the 2017 model of Manukyan \textit{et al.} \cite{manukyan2017}, $(D_u^d, D_v^d, D_w^d) = (0.00033, 0.00033, 0.00396)$, giving $D^d / D_{3D} = 2.93 \times 10^{-4}$ for every species.
+
+Why is the uniform-interior assumption justified, and what do the Laplacian eigenvalues measure? Under pure diffusion ($\partial_t u = D \nabla^2 u$), an eigenmode $\psi_n$ satisfying $\nabla^2 \psi_n = \lambda_n \psi_n$ ($\lambda_n \le 0$) decays as $e^{-D|\lambda_n| t}$. Thus $|\lambda_n|$ is simply the spatial mixing rate of shape $\psi_n$: sharp gradients have large $|\lambda_n|$ and smooth out quickly, while smooth modes have small $|\lambda_n|$ and decay slowly. On a single periodic 3D prism with Bloch-periodic sides ($18 \times 16 \times 10$ voxels, $\varepsilon = 1.6$), we compute the two slowest modes $\lambda_0$ and $\lambda_1$ directly from the 3D stencil (Fig.~\ref{fig:drd_bloch}). The lowest mode $\lambda_0$ stays flat inside each scale and bends only across the thin bridges (between-scale leakage), whereas $\lambda_1$ bends inside a single scale (intra-scale mixing). At $h_p/h = 1.0$, both meet ($|\lambda_1/\lambda_0| = 1.0$). As trenches deepen to $h_p/h = 0.1$, $|\lambda_1|$ stays flat while $|\lambda_0|$ drops, reaching $|\lambda_1/\lambda_0| = 6.89$: diffusion mixes inside a scale nearly seven times faster than chemicals can leak between scales.
+
+Matching the 3D inter-scale eigenvalue at the tightest alternating wavevector $K$ to the hexagonal graph value $\lambda_{\mathrm{hex}}(K) = -9$ directly extracts the effective inter-scale diffusion of the 3D grid without fitting:
+\begin{equation}
+D_u^{\mathrm{eff}} = \frac{-\lambda_0(K)}{9}\,D_u.
+\label{eq:drd_match}
+\end{equation}
+As $h_p/h$ drops from $1.0$ to $0.1$, $D_u^{\mathrm{eff}}$ falls from $2.54 \times 10^{-3}$ to $3.31 \times 10^{-4}$ (Fig.~\ref{fig:drd_bloch}, middle), and the 3D dispersion peak shifts from wide stripes all the way to tight 1-scale alternation, overlapping the 2D dRD curve (Fig.~\ref{fig:drd_bloch}, left). \textit{Note:} the close match between $D_u^{\mathrm{eff}} = 3.31 \times 10^{-4}$ at $h_p/h = 0.1$ and the 2017 parameter $D_u^d = 3.30 \times 10^{-4}$ reflects our chosen prism spacing ($d = 28.8$) and trench width ($2.2$ voxels), since $\alpha \propto (h_p/h)/(d\,T_{\mathrm{eff}})$ in Eq.~\eqref{eq:drd_ode} shifts with geometry \cite{fofonjka2021}. At the same time, every active 3D voxel has at most six neighbors ($d_i \le 6$), so by Gershgorin's circle theorem all eigenvalues of the trenched 3D Laplacian remain inside $[-12/\varepsilon^2, 0]$ (verified numerically: $\max|\lambda_{\min}|/(12/\varepsilon^2) = 0.991 \le 1$). Consequently, the flat-slab CFL bound $\mu_w \le 1/6$ guarantees stability for every trench depth.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/vlad/01b_3d_bloch_trench_reduction.png}
+  \caption{Spectral reduction of a periodic 3D hexagonal prism ($18 \times 16 \times 10$ voxels, $\varepsilon = 1.6$). Left: lowest-band growth rate $\sigma_0$ shifts from wide stripes ($h_p/h = 1.0$) to tight alternation ($h_p/h = 0.1$), matching 2D dRD. Middle: effective inter-scale diffusion $D_u^{\mathrm{eff}}$ from Eq.~\eqref{eq:drd_match}. Right: separation between inside-scale ($|\lambda_1|$) and between-scale ($|\lambda_0|$) mixing rates.}
+  \label{fig:drd_bloch}
+\end{figure}
+
+\subsection{Discrete dispersion, stability, and steady-state pattern}
+\label{subsec:drd_analysis}
+
+On the 2D hexagonal scale lattice with nearest-neighbor vectors $\pm\mathbf{e}_1, \pm\mathbf{e}_2, \pm\mathbf{e}_3$ ($|\mathbf{e}_m| = d$), a plane wave $e^{i\mathbf{k}\cdot\mathbf{x}}$ is an exact eigenmode of $L_{\mathrm{hex}}$ with eigenvalue
+\begin{equation}
+\lambda_{\mathrm{hex}}(\mathbf{k}) = -4\sum_{m=1}^{3} \sin^2\!\left(\frac{\mathbf{k}\cdot\mathbf{e}_m}{2}\right) \in [-9, 0].
+\label{eq:drd_hex_eval}
+\end{equation}
+By hexagonal symmetry, walking along the path from the Brillouin-zone center $\Gamma$ (uniform skin, $\lambda_{\mathrm{hex}} = 0$) to the edge midpoint $M$ (stripes of wavelength $\sqrt{3}\,d \approx 1.7\,d$, $\lambda_{\mathrm{hex}} = -8$) and the corner $K$ (tightest alternating pattern of wavelength $1.5\,d$, $\lambda_{\mathrm{hex}} = -9$) covers every distinct wave direction (Fig.~\ref{fig:drd_stab}). Because $\lambda_{\mathrm{hex}} \ge -9$, the equivalent 3D wavenumber $k_{\mathrm{eff}} = \sqrt{-\alpha\lambda_{\mathrm{hex}}}$ reaches only $0.0514\text{ rad/unit}$ at $K$, still below the flat-slab Turing peak ($0.0729$). Consequently, the dRD growth rate rises monotonically to the corner $K$ ($\sigma(K) = 0.00413$), selecting 1-scale-wide alternation instead of wide stripes.
+
+The same bottleneck makes dRD numerically cheap \cite{leveque2007}. With $\lambda_{\min} = -9$, explicit Forward Euler stability for the fast diffuser requires $\mu_w^d = D_w^d \Delta t_d \le 2/9 \approx 0.2222$. Even at $\Delta t_d = 1.0$ (50 times larger than our 3D step), $\mu_w^d = 0.00396$ and $G_w(K) = +0.904$ (Fig.~\ref{fig:drd_stab}, right), far from oscillatory overshoot (stable up to $\Delta t_d = 20.9$). The spectral radius $\rho(\mathbf{G}_{\mathrm{dRD}}) \approx 1.004$ above $1$ is simply physical Turing growth ($1 + \sigma(K)\Delta t_d$), halted once $F, G, H$ hit $[0, 0.5]$.
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[c]{0.69\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/vlad/01b_drd_dispersion_stability.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.29\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82, >=stealth]
+      \def\R{1.35}
+      \coordinate (G) at (0,0);
+      \coordinate (K) at (60:\R);
+      \coordinate (M) at ($(60:\R)!0.5!(120:\R)$);
+
+      % Irreducible symmetry wedge
+      % \fill[red!10] (G) -- (M) -- (K) -- cycle;
+
+      % k_x, k_y axes
+      \draw[thin, gray, ->] (-\R-0.35, 0) -- (\R+0.45, 0) node[right, black, font=\scriptsize] {$k_x$};
+      \draw[thin, gray, ->] (0, -\R-0.20) -- (0, \R+0.40) node[above, black, font=\scriptsize] {$k_y$};
+
+      % First Brillouin zone boundary
+      \draw[thick, black]
+        (0:\R) -- (60:\R) -- (120:\R) -- (180:\R) -- (240:\R) -- (300:\R) -- cycle;
+
+      % Red path Gamma -> M -> K
+      \draw[very thick, red, ->] (G) -- (M);
+      \draw[very thick, red, ->] (M) -- (K);
+      \fill[red] (G) circle (1.8pt) (M) circle (1.8pt) (K) circle (1.8pt);
+
+      % Non-overlapping labels in separate quadrants
+      \node[below left=1pt and 1pt, font=\scriptsize, inner sep=1pt] (Glabel) at (G) {$\Gamma$};
+      \node[below=0pt of Glabel.south east, anchor=north east, font=\tiny, inner sep=-5pt] {(uniform)};
+
+      \node[above left=2pt and 4pt, font=\scriptsize, align=right] at (M) {$M$\\[-2pt]{\tiny(stripes)}};
+      \node[above right=1pt and 3pt, font=\scriptsize, align=left] at (K) {$K$\\[-2pt]{\tiny(alt.)}};
+
+      % Header
+      \node[font=\footnotesize] at (0, \R+1.28) {First Brillouin zone};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Left and center: 2D dRD Turing dispersion $\sigma_{\max}$ and Von Neumann stability at $\Delta t_d = 1.0$ along the hexagonal Brillouin-zone path of Eq.~\eqref{eq:drd_hex_eval}. Right: first Brillouin zone in $(k_x, k_y)$ wavevector space showing the red symmetry path from center $\Gamma$ (uniform) to edge midpoint $M$ (stripes) to corner $K$ (alternating).}
+  \label{fig:drd_stab}
+\end{figure}
+
+Integrating the nonlinear dRD system of Eq.~\eqref{eq:drd_ode} on a periodic $24 \times 24$ hexagonal lattice ($576$ scales, $2500$ steps, starting from $30\%$ black scales) produces crisp 1-scale-wide green chains with $58.2\%$ black scales, opposite-color neighbor modes at $3$ (green around black) and $4$ (black around green), and a sharp anti-correlation dip $C(r) \approx -0.31$ at one scale diameter (Fig.~\ref{fig:drd_pattern}), matching both the thin-trench 3D simulation ($h_p/h = 0.1$) and Ref.~\cite{manukyan2017}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/01b_drd_pattern_stats.png}
+  \caption{Steady-state 2D dRD simulation on $24 \times 24$ hexagonal scales ($2500$ steps, $58.2\%$ black): scale pattern (left), opposite-color neighbor histograms peaking at $3$ and $4$ (center), and radial spin correlation $C(r)$ (right).}
+  \label{fig:drd_pattern}
+\end{figure}
+
+\section{Probabilistic cellular automaton, chain geometry, and percolation}
+\label{sec:ca_main}
+
+The 2D dRD model still evolves three continuous concentrations at every scale. Following Manukyan \textit{et al.} \cite{manukyan2017}, we reduce the dynamics one step further by dropping concentrations altogether and keeping only binary scale colors updated by a stochastic 1-ring cellular automaton (CA) on the same hexagonal lattice. We verify its baseline match to dRD, measure the fractal geometry of its green chains, and test whether its local rules shift the percolation threshold relative to random coloring.
+
+\subsection{One-ring flip rules and baseline agreement with dRD}
+\label{subsec:ca_baseline}
+
+Each scale on the periodic $24 \times 24$ hexagonal lattice ($576$ scales) carries a binary state, green or black. At each step, a green scale with $n_G \in \{0, \dots, 6\}$ green nearest neighbors flips to black with probability $r\,p_G(n_G)$, and a black scale with $n_B = 6 - n_G$ black neighbors flips to green with probability $r\,p_B(n_B)$, using an asynchronous clock rate $r = 0.25$ over $150$ steps. We adopt the canonical flip probabilities of Ref.~\cite{manukyan2017}:
+\begin{equation}
+p_G = (0,\; 0,\; 0.01,\; 0.12,\; 0.42,\; 0.82,\; 1.00),\qquad
+p_B = (0,\; 0,\; 0,\; 0.01,\; 0.10,\; 0.45,\; 0.95).
+\label{eq:ca_rules}
+\end{equation}
+The asymmetry in Eq.~\eqref{eq:ca_rules} governs the pattern: a green scale begins flipping as soon as it touches three green neighbors ($p_G(3) = 0.12$), whereas a black scale resists until four black neighbors surround it ($p_B(4) = 0.10$). Starting from the same $30\%$ black initial condition as 2D dRD, the 1-ring CA reproduces the opposite-color neighbor peaks at $3$ (green around black) and $4$ (black around green) and tracks the dRD radial spin correlation $C(r)$ with $\mathrm{RMSE} = 0.050$ (Fig.~\ref{fig:ca_baseline}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/02_ca_baseline_vs_drd.png}
+  \caption{Baseline comparison of the canonical 1-ring CA of Eq.~\eqref{eq:ca_rules} against 2D dRD on $24 \times 24$ hexagonal scales: flip probabilities (1), opposite-color neighbor distributions peaking at $3$ and $4$ (2), steady-state CA pattern (3), and radial spin correlation $C(r)$ (4).}
+  \label{fig:ca_baseline}
+\end{figure}
+
+\subsection{Connected green chains and polymer scaling}
+\label{subsec:ca_polymers}
+
+Because the green scales form meandering 1-scale-wide strands, we characterize their cluster geometry by pooling $40$ independent runs ($30\%$ initial black scales) of both 2D dRD and the 1-ring CA. For every connected green component of size $N \ge 2$, we unwrap its periodic coordinates and compute its radius of gyration $R_g$ in scale diameters. Fitting the mass-to-size scaling
+\begin{equation}
+N \propto R_g^{D_f}
+\label{eq:ca_rg}
+\end{equation}
+over chains with $N \ge 3$ yields $D_f = 1.25$ for 2D dRD and $D_f = 1.24 \pm 0.09$ for the 1-ring CA (Fig.~\ref{fig:ca_polymers}). \textit{Note:} rare chains spanning more than half of the $24 \times 24$ torus ($N \gtrsim 30$) can fold across the periodic boundary during single-node unwrapping and widen the scatter at large $R_g$, though the pooled fit is dominated by typical chains ($N \in [3, 20]$).
+
+Notice that both models produce the exact same chain geometry, slightly stiffer than a 2D self-avoiding walk ($D_f = 4/3 \approx 1.33$) and well below 2D critical percolation ($D_f = 91/48 \approx 1.89$). \cite{stauffer1994}
+This extra stiffness comes directly from Eq.~\eqref{eq:ca_rules}: a standard walk allows sharp $60^\circ$ turns, whereas on a hexagonal lattice a sharp turn creates a green triangle whose corner scale touches multiple green neighbors and is strongly suppressed by $p_G(n_G \ge 3)$. The main difference between the two models appears at $N = 1$ (Fig.~\ref{fig:ca_polymers}, center): the 1-ring CA leaves more isolated single green scales ($P(1) \approx 0.35$, $66.6 \pm 7.4$ chains per skin, mean length $3.73$) than 2D dRD ($P(1) \approx 0.29$, $55.5 \pm 7.6$ chains per skin, mean length $4.39$). Once a stochastic flip pinches off an isolated green scale ($n_G = 0$), it remains frozen because $p_G(0) = 0$, whereas the fast diffuser $w$ in dRD couples weakly across second neighbors and keeps chains slightly longer.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/02_green_polymers_fractal.png}
+  \caption{Connected green chains across $40$ independent runs: single-seed cluster map (left), chain-length distribution $P(N)$ (center), and pooled scaling $N \propto R_g^{D_f}$ from Eq.~\eqref{eq:ca_rg} giving $D_f = 1.25$ (dRD) and $D_f = 1.24$ (CA) (right).}
+  \label{fig:ca_polymers}
+\end{figure}
+
+\subsection{Correlated percolation against random site coloring}
+\label{subsec:ca_percolation}
+
+On an infinite triangular adjacency graph (hexagonal scales), uncorrelated random site coloring percolates at exactly $p_c = 0.50$. \cite{stauffer1994}
+Does the lizard CA shift this percolation threshold relative to random coloring? To test this without distorting the biological rule at the reference point, we introduce a single balance factor $\alpha > 0$:
+\begin{equation}
+p_G^{(\alpha)}(n_G) = \operatorname{clip}\!\left(\frac{p_G(n_G)}{\alpha},\; 0,\; 1\right),\qquad
+p_B^{(\alpha)}(n_B) = \operatorname{clip}\!\left(\alpha\,p_B(n_B),\; 0,\; 1\right),
+\label{eq:ca_alpha}
+\end{equation}
+which recovers the exact canonical rules of Eq.~\eqref{eq:ca_rules} at $\alpha = 1$. Sweeping $\alpha \in [0.15, 12]$ across $30$ independent trials per point (starting from $50\%$ random green, $120$ steps) varies the final green fraction $f_G$ smoothly from $34.7\%$ to $56.6\%$. For every CA realization with $n_g$ green scales, we generate an uncorrelated random coloring with the exact same $n_g$ green scales on the same $24 \times 24$ lattice and compute three percolation observables:
+\begin{equation}
+P_\infty = \frac{s_{\max}}{n_g},\qquad
+\chi_{\mathrm{perc}} = \frac{\sum_{s \neq s_{\max}} s^2}{\sum_{s \neq s_{\max}} s},\qquad
+\chi = \beta_0 - \beta_1,
+\label{eq:ca_perc}
+\end{equation}
+where $s_{\max}$ is the largest green cluster size, $\chi_{\mathrm{perc}}$ is the mean size of the remaining finite clusters, $\beta_0$ is the number of connected green clusters, and $\beta_1$ is the number of enclosed black holes.
+
+Comparing both models on the same physical axis $f_G$ shows a clear anti-percolation shift (Fig.~\ref{fig:ca_percolation}). On this finite $24 \times 24$ grid, random coloring peaks in $\chi_{\mathrm{perc}}$ at $f_c^{\mathrm{rand}} = 45.5\%$, whereas the correlated lizard CA delays the peak to $f_c^{\mathrm{CA}} = 49.2\%$ ($\alpha_c = 3.09$), a shift of $+3.7$ percentage points. The contrast is sharpest right at the real lizard density ($\alpha = 1$, $f_G = 43.0\%$): random coloring already merges $P_\infty = 44.2\%$ of all green scales into one giant cluster ($\chi = +21.2$), while the lizard CA holds the largest cluster down to $P_\infty = 8.8\%$ (five times smaller) and breaks the green scales into $\chi = +65.2$ separate chains (three times more disconnected). By pruning degree-3 junctions through $p_G(n_G \ge 3)$, the CA allows a high green coverage without merging into a single spanning continent until $f_G$ nears $50\%$. Above $f_G = 0.50$, the symmetric action of $p_B$ fragments black regions into isolated single-scale holes, driving $\chi$ more sharply negative than in random percolation.
+Biologically, keeping the pattern well below percolation at 43\% green coverage preserves a finely fragmented black-and-green mottling rather than large uniform green patches, which is consistent with disruptive camouflage in dappled habitats.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/vlad/02_percolation_phase_transition.png}
+  \caption{Correlated lizard CA of Eq.~\eqref{eq:ca_alpha} versus uncorrelated random site coloring at matched green fraction $f_G$ ($30$ trials per point, error bars show $\pm 1\sigma$): giant cluster fraction $P_\infty$ (left), finite-cluster susceptibility $\chi_{\mathrm{perc}}$ (center), and Euler characteristic $\chi = \beta_0 - \beta_1$ from Eq.~\eqref{eq:ca_perc} (right). The dashed vertical line marks the real lizard rule ($\alpha = 1$, $f_G = 43.0\%$).}
+  \label{fig:ca_percolation}
+
+\end{figure}
+
+\section{Inverse-Ising fitting, topological degeneracy, and detailed balance}
+\label{sec:ising_main}
+
+Because the 1-ring CA produces a short-range antiferromagnetic correlation $C(r)$, a natural question is whether an equilibrium pairwise Ising model fitted to $C(r)$ reproduces the same lizard skin patterns. We test this in two steps: first by training a 10-shell Glauber Ising model directly on the dRD correlation function and checking its topology, and second by testing detailed balance directly on the CA transition rates.
+
+\subsection{Radial correlation fit versus topological invariants}
+\label{subsec:ising_fit}
+
+On the same $24 \times 24$ hexagonal lattice ($576$ scales, spins $s_i \in \{-1, +1\}$), we define an equilibrium pairwise Hamiltonian across ten normalized radial shells $b = 1, \dots, 10$ covering $r \in [0.5, 5.5]$ scale diameters:
+\begin{equation}
+h_i^{\mathrm{loc}} = \sum_{b=1}^{10} J_b \sum_{j \in \mathcal{S}_b(i)} \frac{s_j}{|\mathcal{S}_b(i)|} + h_0, \qquad
+\mathbb{P}(s_i \to +1) = \frac{1}{1 + \exp(-2\beta h_i^{\mathrm{loc}})},
+\label{eq:ising_glauber}
+\end{equation}
+with inverse temperature $\beta = 1.2$ and constant bias $h_0$ matched to the target dRD green fraction. We train the shell couplings $J_b$ iteratively over $25$ Boltzmann-learning epochs ($J_b \leftarrow J_b + 0.8\,[C_{\mathrm{dRD}}(r_b) - C_{\mathrm{Ising}}(r_b)]$) until the model reproduces the dRD pair correlation, and then evaluate all three models (2D dRD, 1-ring CA, and 10-shell Glauber Ising) over $40$ independent seeds (Fig.~\ref{fig:ising_topo}).
+
+Notice that on the pair correlation $C(r)$ alone, the 10-shell Ising model actually fits 2D dRD nearly twice as closely ($\mathrm{RMSE} = 0.025$) as the 1-ring CA ($\mathrm{RMSE} = 0.046$; Fig.~\ref{fig:ising_topo}, left). Higher-order topological invariants immediately break this degeneracy (Fig.~\ref{fig:ising_topo}, center). Counting green connected chains ($\beta_0$), enclosed black holes ($\beta_1$), the Euler characteristic $\chi = \beta_0 - \beta_1$, and green triangles $F_G = \operatorname{Tr}(A_G^3)/6$ (which detect 2-scale-wide clumps) separates the models cleanly:
+\begin{itemize}
+\item \textbf{2D dRD and 1-ring CA:} both stay firmly in the 1-scale-wide chain regime, with $\chi = 55.1 \pm 7.7$ (dRD) and $66.2 \pm 7.6$ (CA), almost no enclosed black holes ($\beta_1 = 0.4$--$0.5$), very few green triangles ($F_G = 5.0 \pm 2.3$ and $3.8 \pm 2.1$), and over $92\%$ of green scales having degree $\le 2$.
+\item \textbf{10-shell Glauber Ising:} despite its lower $C(r)$ error, it forms wide, loopy clusters with roughly seven times more green triangles ($F_G = 31.6 \pm 6.3$), far more enclosed black holes ($\beta_1 = 7.7 \pm 3.3$), a fivefold drop in Euler characteristic ($\chi = 11.6 \pm 6.7$), and only $66.2 \pm 4.0\%$ of green scales at degree $\le 2$.
+\end{itemize}
+Matching the angularly averaged 2-point function $C(r)$ is therefore a necessary condition, not a sufficient one, to capture the 1-scale-wide labyrinth topology.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/vlad/03_boltzmann_fit_vs_topology.png}
+  \caption{Comparison of 2D dRD, the 1-ring CA, and the 10-shell Glauber Ising model of Eq.~\eqref{eq:ising_glauber} across $40$ seeds: mean pair correlation $C(r)$ (1), topological invariants $\beta_0$, $\beta_1$, $\chi$, and green triangles $F_G$ with $\pm 1\sigma$ bars (2), and example steady-state patterns for the 1-ring CA (3) and 10-shell Ising model (4).}
+  \label{fig:ising_topo}
+\end{figure}
+
+\subsection{Kolmogorov cycle affinity and equilibrium Ising limits}
+\label{subsec:ising_kolmogorov}
+
+To see why pairwise equilibrium dynamics misses the CA behavior, we examine the local log-rate ratio as a function of the number of green nearest neighbors $k = n_G \in \{0, \dots, 6\}$:
+\begin{equation}
+f(k) = \ln\!\left(\frac{q_{G\to B}(k)}{q_{B\to G}(k)}\right), \qquad \Delta f(k) = f(k) - f(k-1),
+\label{eq:ising_logratio}
+\end{equation}
+where $q_{G\to B}(k) = p_G(k)$ and $q_{B\to G}(k) = p_B(6-k)$. For any equilibrium pairwise Ising model obeying detailed balance, $f(k) = -2\beta h_{\mathrm{loc}}(k)$ is strictly linear in $k$, so its first difference is constant ($\Delta f(k) = -4\beta J_{\mathrm{NN}} = +0.97$ nats for our fitted 10-shell couplings). By Kolmogorov's criterion for detailed balance, the log-ratio of forward to reverse transition products around any 4-step cycle of two adjacent scales with neighbor counts $(k_i, k_j)$ must vanish:
+\begin{equation}
+\mathcal{A}(k_i, k_j) = \Delta f(k_i) - \Delta f(k_j) = 0.
+\label{eq:ising_affinity}
+\end{equation}
+
+In contrast, the 2017 lizard CA violates Eq.~\eqref{eq:ising_affinity} strongly (Fig.~\ref{fig:ising_kolm}). With exact unregularized flip rates, several 4-cycles are strictly one-way (for example, at $(k_i, k_j) = (3, 4)$ the forward cycle product is positive while the reverse product is zero). Even if zero entries in Eq.~\eqref{eq:ca_rules} are replaced by an arbitrary small floor $\epsilon > 0$, $f_{\mathrm{CA}}(k)$ forms a steep S-curve across the 1-wide chain threshold ($k = 2 \leftrightarrow 3$), leaving exact $\epsilon$-independent cycle affinities such as $\mathcal{A}(3, 5) = \ln(2520/41) \approx +4.12$ nats, a $61.5$-fold forward-to-reverse loop asymmetry (Fig.~\ref{fig:ising_kolm}, center). Dynamically, evolving $40$ realizations with sublattice updates shows the consequence (Fig.~\ref{fig:ising_kolm}, right): the 10-shell Glauber Ising model equilibrates almost immediately near $0.54$ green--green bonds per scale, whereas the non-Hamiltonian lizard CA undergoes slow aging as it continues pruning green junctions down toward $\sim 0.27$ bonds per scale.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/vlad/03_kolmogorov_cycle_affinity.png}
+  \caption{Detailed-balance test comparing the 2017 lizard CA against the fitted 10-shell Glauber Ising model: log-rate ratio $f(k)$ from Eq.~\eqref{eq:ising_logratio} (1), local slope $\Delta f(k)$ and exact $\epsilon$-independent cycle affinity $\mathcal{A}(3,5) = +4.12$ nats from Eq.~\eqref{eq:ising_affinity} (2), and 40-seed relaxation of green--green bonds per scale for $t > 20$ (3).}
+  \label{fig:ising_kolm}
+\end{figure}
+
+Zakany, Smirnov, and Milinkovitch \cite{zakany2022} later showed that the stationary distribution of real ocellated lizard patterns can be approximated by a two-parameter 1-ring antiferromagnetic Ising model ($\beta J = -0.457$, $\beta B = -0.510$), provided standard Glauber updates are replaced by a non-Glauber rate prefactor $\mathcal{A}_n$ that suppresses $n = 2, 3$ flips. Because $n$ is fixed during a single-spin flip, $\mathcal{A}_n$ cancels out of the forward-to-reverse ratio $W(+\to -)/W(-\to +) = R_n$, so it acts as a neighbor-dependent kinetic barrier ($-\beta^{-1}\ln\mathcal{A}_n$) rather than altering the equilibrium Ising Hamiltonian. Reproducing the finite-time dynamics therefore still requires seven empirical multi-body barrier parameters beyond the pairwise Ising couplings, and detailed balance still restricts $f(k)$ to a straight line ($\mathcal{A} \equiv 0$) rather than the S-shaped jump of the lizard CA across $k = 2 \to 3$.
+
+\clearpage
+\bibliography{references}
+
+\end{document}

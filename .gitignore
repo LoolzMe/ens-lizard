@@ -12,3 +12,19 @@ data/snapshots/*
 *.npz
 *.npy
 *.h5
+
+# Papers (local reference PDFs)
+papers/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm

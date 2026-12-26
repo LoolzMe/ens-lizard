@@ -1,6 +1,5 @@
 import os
 import site
-import time
 
 # 0. Auto-configure CUDA headers for CuPy in a fresh notebook
 for sp in site.getsitepackages():
@@ -12,6 +11,15 @@ for sp in site.getsitepackages():
 
 import cupy as cp
 import numpy as np
+
+from src.shared.parameters import PRISM_INIT, RD_PARAMS
+
+
+def get_gpu_name() -> str:
+    """Return the name of the active CUDA device."""
+    name = cp.cuda.runtime.getDeviceProperties(cp.cuda.Device().id)["name"]
+    return name.decode() if isinstance(name, bytes) else str(name)
+
 
 rd_fast_kernel = cp.RawKernel(
     r"""
@@ -134,6 +142,9 @@ void rd_step_geom(const float* __restrict__ u, const float* __restrict__ v, cons
 
     // If this (x,y,z) voxel is in the empty air gap above h_p (z >= h_here), do not compute!
     if (z >= h_here) {
+        u_out[idx] = u[idx];
+        v_out[idx] = v[idx];
+        w_out[idx] = w[idx];
         if (compute_diff) diff_out[idx] = 0.0f;
         return;
     }
@@ -211,7 +222,7 @@ void rd_step_geom(const float* __restrict__ u, const float* __restrict__ v, cons
 
 
 def build_hexagonal_skin_geometry(
-    nx, ny, nz, hp_ratio=0.3, prism_dist=18.0, border_T=2.2
+    nx, ny, nz, hp_ratio=0.3, prism_dist=18.0, border_T=2.2, seed=42
 ):
     """Builds the 3D hexagonal prism lattice from Fig 2D:
 
@@ -225,13 +236,14 @@ def build_hexagonal_skin_geometry(
     dy = prism_dist * np.sqrt(3) / 2.0
 
     cx_list, cy_list, color_list = [], [], []
+    rng = np.random.default_rng(seed)
     row = 0
     for y in np.arange(-prism_dist, ny + prism_dist, dy):
         offset = (dx / 2.0) if (row % 2 == 1) else 0.0
         for x in np.arange(-prism_dist, nx + prism_dist, dx):
             cx_list.append(x + offset)
             cy_list.append(y)
-            color_list.append(np.random.choice([True, False]))
+            color_list.append(rng.choice([True, False]))
         row += 1
 
     cx = cp.array(cx_list, dtype=cp.float32)
@@ -262,23 +274,83 @@ def build_hexagonal_skin_geometry(
     return z_max, is_green_prism, is_border, hp_layers, nearest_id
 
 
+def build_hexagonal_skin_geometry_np(
+    nx, ny, nz, hp_ratio=0.3, prism_dist=18.0, border_T=2.2, seed=42
+):
+    """Build the hexagonal skin geometry and return NumPy arrays."""
+    geometry = build_hexagonal_skin_geometry(
+        nx,
+        ny,
+        nz,
+        hp_ratio=hp_ratio,
+        prism_dist=prism_dist,
+        border_T=border_T,
+        seed=seed,
+    )
+    z_max, is_green, is_border, hp_layers, nearest_id = geometry
+    return (
+        cp.asnumpy(z_max),
+        cp.asnumpy(is_green),
+        cp.asnumpy(is_border),
+        hp_layers,
+        cp.asnumpy(nearest_id),
+    )
 
 
-def make_paper_initial_condition(is_green, nx, ny, nz, seed=42):
-    """Return the exact Fig 2A-F random green/black prism initial state."""
+def make_uniform_initial_condition(nx, ny, nz, seed=42):
+    """Create a noisy, spatially uniform state at the RD homogeneous equilibrium."""
     cp.random.seed(seed)
     shape = (nz, ny, nx)
-    u = cp.where(is_green[None, :, :], 1.2, 5.3).astype(cp.float32) * cp.ones(shape, dtype=cp.float32)
-    v = cp.where(is_green[None, :, :], 6.6, 0.92).astype(cp.float32) * cp.ones(shape, dtype=cp.float32)
-    w = cp.where(is_green[None, :, :], 2.3, 4.0).astype(cp.float32) * cp.ones(shape, dtype=cp.float32)
+    u = cp.full(shape, RD_PARAMS["u0"], dtype=cp.float32)
+    v = cp.full(shape, RD_PARAMS["v0"], dtype=cp.float32)
+    w = cp.full(shape, RD_PARAMS["w0"], dtype=cp.float32)
     u *= 1.0 + cp.random.uniform(-0.01, 0.01, size=shape, dtype=cp.float32)
     v *= 1.0 + cp.random.uniform(-0.01, 0.01, size=shape, dtype=cp.float32)
     w *= 1.0 + cp.random.uniform(-0.01, 0.01, size=shape, dtype=cp.float32)
     return u, v, w
 
 
-def evolve_to_steady_state(u, v, w, is_border, hp_l, eps=1.6, dt=0.025, tol=6e-7, max_steps=60000):
-    """Evolve a 3D geometry state to steady state and return u, v, w, residual, steps."""
+def make_paper_initial_condition(is_green, nx, ny, nz, seed=42):
+    """Return the exact Fig 2A-F random green/black prism initial state."""
+    cp.random.seed(seed)
+    is_green = cp.asarray(is_green, dtype=cp.bool_)
+    shape = (nz, ny, nx)
+    green_u, green_v, green_w = PRISM_INIT["green"]
+    black_u, black_v, black_w = PRISM_INIT["black"]
+    u = cp.where(is_green[None, :, :], green_u, black_u).astype(cp.float32)
+    v = cp.where(is_green[None, :, :], green_v, black_v).astype(cp.float32)
+    w = cp.where(is_green[None, :, :], green_w, black_w).astype(cp.float32)
+    u = cp.broadcast_to(u, shape).copy()
+    v = cp.broadcast_to(v, shape).copy()
+    w = cp.broadcast_to(w, shape).copy()
+    u *= 1.0 + cp.random.uniform(-0.01, 0.01, size=shape, dtype=cp.float32)
+    v *= 1.0 + cp.random.uniform(-0.01, 0.01, size=shape, dtype=cp.float32)
+    w *= 1.0 + cp.random.uniform(-0.01, 0.01, size=shape, dtype=cp.float32)
+    return u, v, w
+
+
+def evolve_to_steady_state(
+    u,
+    v,
+    w,
+    is_border,
+    hp_l,
+    eps=1.6,
+    dt=0.025,
+    tol=6e-7,
+    max_steps=60000,
+    min_steps=20000,
+    check_every=10000,
+    verbose=False,
+):
+    """Evolve a 3D geometry state to steady state and return u, v, w, residual, step."""
+    if max_steps < 1:
+        raise ValueError("max_steps must be positive")
+    if min_steps < 0:
+        raise ValueError("min_steps must be non-negative")
+    if check_every < 1:
+        raise ValueError("check_every must be positive")
+
     nz, ny, nx = u.shape
     z_max = cp.where(is_border, int(hp_l), nz).astype(cp.int32)
     u_next, v_next, w_next = cp.empty_like(u), cp.empty_like(v), cp.empty_like(w)
@@ -287,14 +359,164 @@ def evolve_to_steady_state(u, v, w, is_border, hp_l, eps=1.6, dt=0.025, tol=6e-7
     block_dim = (16, 16, 1)
     grid_dim = ((nx + 15) // 16, (ny + 15) // 16, nz)
     residual = 0.0
+    step = 0
     for step in range(1, max_steps + 1):
-        check = 1 if (step % 5000 == 0 or step == max_steps) else 0
+        check = 1 if (step % check_every == 0 or step == max_steps) else 0
         rd_geom_kernel(grid_dim, block_dim, (u, v, w, u_next, v_next, w_next, diff_gpu, z_max, nx, ny, nz, inv_eps2, cp.float32(dt), check))
         u, u_next = u_next, u
         v, v_next = v_next, v
         w, w_next = w_next, w
         if check:
             residual = float(cp.max(diff_gpu))
-            if residual < tol:
+            if verbose:
+                print(f"  step={step} residual={residual:.3e}")
+            if step >= min_steps and residual < tol:
                 break
     return u, v, w, residual, step
+
+
+def _concentration_g(u, v):
+    return cp.clip((v - u) / (v + u + 1e-12) + 0.5, 0.0, 1.0)
+
+
+def run_flat_slab(
+    nx=300,
+    ny=300,
+    nz=10,
+    eps=1.6,
+    dt=0.02,
+    tol=1e-7,
+    max_steps=500000,
+    min_steps=20000,
+    check_every=10000,
+    seed=42,
+    verbose=True,
+):
+    """Run a flat-slab control simulation and return its fields as NumPy arrays."""
+    if max_steps < 1:
+        raise ValueError("max_steps must be positive")
+    if min_steps < 0:
+        raise ValueError("min_steps must be non-negative")
+    if check_every < 1:
+        raise ValueError("check_every must be positive")
+
+    u, v, w = make_uniform_initial_condition(nx, ny, nz, seed=seed)
+    u_next, v_next, w_next = cp.empty_like(u), cp.empty_like(v), cp.empty_like(w)
+    diff_gpu = cp.zeros_like(u)
+    inv_eps2 = cp.float32(1.0 / (eps * eps))
+    block_dim = (16, 16, 1)
+    grid_dim = ((nx + 15) // 16, (ny + 15) // 16, nz)
+    residual = 0.0
+    step = 0
+    if verbose:
+        print(f"Flat-slab RD on {get_gpu_name()}")
+
+    for step in range(1, max_steps + 1):
+        check = 1 if (step % check_every == 0 or step == max_steps) else 0
+        rd_fast_kernel(
+            grid_dim,
+            block_dim,
+            (
+                u,
+                v,
+                w,
+                u_next,
+                v_next,
+                w_next,
+                diff_gpu,
+                nx,
+                ny,
+                nz,
+                inv_eps2,
+                cp.float32(dt),
+                check,
+            ),
+        )
+        u, u_next = u_next, u
+        v, v_next = v_next, v
+        w, w_next = w_next, w
+        if check:
+            residual = float(cp.max(diff_gpu))
+            if verbose:
+                print(f"  step={step} residual={residual:.3e}")
+            if step >= min_steps and residual < tol:
+                break
+
+    arrays = [cp.asnumpy(field) for field in (u, v, w, _concentration_g(u, v))]
+    return {
+        "u": arrays[0],
+        "v": arrays[1],
+        "w": arrays[2],
+        "g": arrays[3],
+        "steps": step,
+        "residual": residual,
+    }
+
+
+def run_geom_case(
+    nx=250,
+    ny=250,
+    nz=10,
+    hp_ratio=0.3,
+    eps=1.6,
+    dt=0.02,
+    tol=5e-7,
+    max_steps=300000,
+    min_steps=20000,
+    check_every=10000,
+    prism_dist=18.0,
+    border_T=2.2,
+    init_mode="uniform",
+    seed=42,
+    geom_seed=42,
+    verbose=True,
+):
+    """Run one independently initialized hexagonal-geometry RD simulation."""
+    if init_mode not in ("uniform", "paper"):
+        raise ValueError("init_mode must be 'uniform' or 'paper'")
+
+    z_max, is_green, is_border, hp_layers, nearest_id = (
+        build_hexagonal_skin_geometry(
+            nx,
+            ny,
+            nz,
+            hp_ratio=hp_ratio,
+            prism_dist=prism_dist,
+            border_T=border_T,
+            seed=geom_seed,
+        )
+    )
+    if init_mode == "uniform":
+        u, v, w = make_uniform_initial_condition(nx, ny, nz, seed=seed)
+    else:
+        u, v, w = make_paper_initial_condition(is_green, nx, ny, nz, seed=seed)
+
+    g_init = cp.asnumpy(_concentration_g(u, v))
+    u, v, w, residual, step = evolve_to_steady_state(
+        u,
+        v,
+        w,
+        is_border,
+        hp_layers,
+        eps=eps,
+        dt=dt,
+        tol=tol,
+        max_steps=max_steps,
+        min_steps=min_steps,
+        check_every=check_every,
+        verbose=verbose,
+    )
+    return {
+        "u": cp.asnumpy(u),
+        "v": cp.asnumpy(v),
+        "w": cp.asnumpy(w),
+        "g": cp.asnumpy(_concentration_g(u, v)),
+        "g_init": g_init,
+        "z_max": cp.asnumpy(z_max),
+        "is_border": cp.asnumpy(is_border),
+        "nearest_id": cp.asnumpy(nearest_id),
+        "hp_layers": hp_layers,
+        "hp_ratio": hp_ratio,
+        "steps": step,
+        "residual": residual,
+    }

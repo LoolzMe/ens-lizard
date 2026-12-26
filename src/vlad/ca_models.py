@@ -2,6 +2,8 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 
+from src.shared.parameters import CA_RULES, DRD_PARAMS, RD_PARAMS
+
 
 def get_hex_neighbors(r, c, nr, nc):
     rp = (r - 1) % nr
@@ -15,7 +17,7 @@ def get_hex_neighbors(r, c, nr, nc):
     return [nr_i * nc + nc_i for (nr_i, nc_i) in nbrs]
 
 
-def build_hex_lattice(n_rows=24, n_cols=24, d_scale=20.0):
+def build_hex_lattice(n_rows=24, n_cols=24, d_scale=DRD_PARAMS["d_scale"]):
     N_scales = n_rows * n_cols
     adj_hex = np.zeros((N_scales, N_scales), dtype=np.float32)
     scale_coords = np.zeros((N_scales, 2), dtype=np.float32)
@@ -59,25 +61,53 @@ def run_discrete_rd(lattice, steps=2500, black_frac=0.30, seed=42):
     lap = lattice["lap_hex"]
     N = lattice["N_scales"]
     init_black = rng.random(N) < black_frac
-    U = np.where(init_black, 6.85, 0.05) + rng.uniform(-0.1, 0.1, N)
-    V = np.where(init_black, 0.09, 5.35) + rng.uniform(-0.1, 0.1, N)
-    W = np.where(init_black, 4.75, 0.09) + rng.uniform(-0.1, 0.1, N)
+    black_u, black_v, black_w = DRD_PARAMS["black_init"]
+    green_u, green_v, green_w = DRD_PARAMS["green_init"]
+    U = np.where(init_black, black_u, green_u) + rng.uniform(-0.1, 0.1, N)
+    V = np.where(init_black, black_v, green_v) + rng.uniform(-0.1, 0.1, N)
+    W = np.where(init_black, black_w, green_w) + rng.uniform(-0.1, 0.1, N)
     U, V, W = np.maximum(U, 0.0), np.maximum(V, 0.0), np.maximum(W, 0.0)
     f_history, state_history = [], []
-    for _ in range(steps):
+    for step in range(steps):
         f_val = U - V
         f_history.append(f_val.copy())
         state_history.append(f_val <= 0.0)
-        F = np.clip(-0.04 * V - 0.056 * W + 0.382, 0.0, 0.5)
-        G = np.clip(-0.05 * U + 0.25, 0.0, 0.5)
-        H = np.clip(0.016 * U - 0.03 * V + 0.24, 0.0, 0.5)
-        dU = (F - 0.02 * U + 0.00033 * (lap @ U))
-        dV = (G - 0.025 * V + 0.00033 * (lap @ V))
-        dW = (H - 0.06 * W + 0.00396 * (lap @ W))
+        F = np.clip(
+            RD_PARAMS["c1"] * V + RD_PARAMS["c2"] * W + RD_PARAMS["c3"],
+            0.0,
+            RD_PARAMS["Fmax"],
+        )
+        G = np.clip(
+            RD_PARAMS["c4"] * U
+            + RD_PARAMS["c5"] * W
+            + RD_PARAMS["c6"],
+            0.0,
+            RD_PARAMS["Fmax"],
+        )
+        H = np.clip(
+            RD_PARAMS["c7"] * U + RD_PARAMS["c8"] * V + RD_PARAMS["c9"],
+            0.0,
+            RD_PARAMS["Fmax"],
+        )
+        dU = DRD_PARAMS["dt_d"] * (
+            F
+            - RD_PARAMS["cu"] * U
+            + DRD_PARAMS["Du_d"] * (lap @ U)
+        )
+        dV = DRD_PARAMS["dt_d"] * (
+            G
+            - RD_PARAMS["cv"] * V
+            + DRD_PARAMS["Dv_d"] * (lap @ V)
+        )
+        dW = DRD_PARAMS["dt_d"] * (
+            H
+            - RD_PARAMS["cw"] * W
+            + DRD_PARAMS["Dw_d"] * (lap @ W)
+        )
         U += dU
         V += dV
         W += dW
-        if np.max(np.abs(dU) + np.abs(dV) + np.abs(dW)) < 1e-6:
+        if step > 500 and np.max(np.abs(dU) + np.abs(dV) + np.abs(dW)) < 1e-6:
             break
     return (
         np.array(f_history),
@@ -89,7 +119,7 @@ def run_discrete_rd(lattice, steps=2500, black_frac=0.30, seed=42):
     )
 
 
-def derive_ca_flip_rules(f_history, state_history, adj_hex, D_min=0.039):
+def _accumulate_flip_counts(f_history, state_history, adj_hex, D_min, burn_in=10):
     T_steps = len(state_history)
     N_scales = adj_hex.shape[0]
     df_dt = np.gradient(f_history, axis=0)
@@ -101,25 +131,76 @@ def derive_ca_flip_rules(f_history, state_history, adj_hex, D_min=0.039):
         t_prev = 0
         for t in range(1, T_steps):
             if state_history[t, s_idx] != state_history[t - 1, s_idx]:
+                t_start = min(max(t_prev, burn_in), t - 1)
                 if state_history[t, s_idx]:
-                    for nb in np.unique(nB_history[t_prev:t, s_idx]):
+                    # Black -> Green flip
+                    for nb in np.unique(nB_history[t_start:t, s_idx]):
                         NB[nb] += 1
-                        if np.any((nB_history[t_prev:t, s_idx] == nb) & (df_dt[t_prev:t, s_idx] < -D_min)):
+                        if np.any(
+                            (nB_history[t_start:t, s_idx] == nb)
+                            & (df_dt[t_start:t, s_idx] < -D_min)
+                        ):
                             dNB[nb] += 1
                 else:
-                    for ng in np.unique(nG_history[t_prev:t, s_idx]):
+                    # Green -> Black flip
+                    for ng in np.unique(nG_history[t_start:t, s_idx]):
                         NG[ng] += 1
-                        if np.any((nG_history[t_prev:t, s_idx] == ng) & (df_dt[t_prev:t, s_idx] > D_min)):
+                        if np.any(
+                            (nG_history[t_start:t, s_idx] == ng)
+                            & (df_dt[t_start:t, s_idx] > D_min)
+                        ):
                             dNG[ng] += 1
                 t_prev = t
-    pG_raw = np.divide(dNG, NG, out=np.zeros(7), where=NG > 2)
-    pB_raw = np.divide(dNB, NB, out=np.zeros(7), where=NB > 2)
-    pG = np.array([0.0, 0.0, 0.01, 0.12, 0.42, 0.82, 1.00])
-    pB = np.array([0.0, 0.0, 0.00, 0.01, 0.10, 0.45, 0.95])
-    if np.max(pG_raw) > 0.1:
-        pG = 0.5 * pG_raw / np.max(pG_raw) + 0.5 * pG
-    if np.max(pB_raw) > 0.1:
-        pB = 0.5 * pB_raw / np.max(pB_raw) + 0.5 * pB
+
+        # Final non-flipping interval: count exposure only (NEVER increment dNG/dNB!)
+        t_tail = min(max(t_prev, burn_in), T_steps - 1)
+        if state_history[-1, s_idx]:
+            for ng in np.unique(nG_history[t_tail:T_steps, s_idx]):
+                NG[ng] += 1
+        else:
+            for nb in np.unique(nB_history[t_tail:T_steps, s_idx]):
+                NB[nb] += 1
+    return NG, dNG, NB, dNB
+
+
+def derive_ca_flip_rules(f_history, state_history, adj_hex, D_min=None):
+    if D_min is None:
+        D_min = DRD_PARAMS["D_min"]
+    NG, dNG, NB, dNB = _accumulate_flip_counts(
+        f_history, state_history, adj_hex, D_min
+    )
+    pG = np.divide(dNG, NG, out=np.zeros(7), where=NG > 0)
+    pB = np.divide(dNB, NB, out=np.zeros(7), where=NB > 0)
+    return pG, pB
+
+
+def derive_ca_flip_rules_ensemble(
+    lattice,
+    black_fracs=(0.15, 0.30, 0.50, 0.70, 0.85),
+    steps=2500,
+    seeds=(42, 43),
+    D_min=None,
+):
+    """Pool dRD trajectories across low and high initial black fractions so
+    both Green->Black (p_G) and Black->Green (p_B) are genuinely sampled."""
+    if D_min is None:
+        D_min = DRD_PARAMS["D_min"]
+    NG, dNG = np.zeros(7), np.zeros(7)
+    NB, dNB = np.zeros(7), np.zeros(7)
+    for bf in black_fracs:
+        for seed in seeds:
+            f_hist, s_hist, *_ = run_discrete_rd(
+                lattice, steps=steps, black_frac=bf, seed=seed
+            )
+            ng_i, dng_i, nb_i, dnb_i = _accumulate_flip_counts(
+                f_hist, s_hist, lattice["adj_hex"], D_min
+            )
+            NG += ng_i
+            dNG += dng_i
+            NB += nb_i
+            dNB += dnb_i
+    pG = np.divide(dNG, NG, out=np.zeros(7), where=NG > 0)
+    pB = np.divide(dNB, NB, out=np.zeros(7), where=NB > 0)
     return pG, pB
 
 
