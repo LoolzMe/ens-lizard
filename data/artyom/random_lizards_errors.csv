@@ -1,0 +1,1441 @@
+lizard,start,method,colour_error_percent,wrong_scales_percent
+0,juvenile,Fick-Jacobs,14.3526,9.8214
+1,juvenile,Fick-Jacobs,9.8018,4.4643
+2,juvenile,Fick-Jacobs,14.6149,8.0357
+3,juvenile,Fick-Jacobs,14.7679,8.6207
+4,juvenile,Fick-Jacobs,13.2492,9.8214
+5,juvenile,Fick-Jacobs,14.8846,10.5263
+6,juvenile,Fick-Jacobs,14.1681,10.5263
+7,juvenile,Fick-Jacobs,11.6279,8.0357
+8,juvenile,Fick-Jacobs,9.7074,3.4483
+9,juvenile,Fick-Jacobs,9.0655,2.5424
+10,juvenile,Fick-Jacobs,9.4379,4.4643
+11,juvenile,Fick-Jacobs,11.9361,8.7719
+12,juvenile,Fick-Jacobs,17.2776,11.4035
+13,juvenile,Fick-Jacobs,17.4928,12.9310
+14,juvenile,Fick-Jacobs,11.6298,5.4545
+15,juvenile,Fick-Jacobs,11.7218,8.1818
+16,juvenile,Fick-Jacobs,14.1532,7.8947
+17,juvenile,Fick-Jacobs,11.7838,7.4074
+18,juvenile,Fick-Jacobs,7.5751,1.7857
+19,juvenile,Fick-Jacobs,11.4520,8.1818
+20,juvenile,Fick-Jacobs,7.8918,1.7241
+21,juvenile,Fick-Jacobs,12.5088,7.8947
+22,juvenile,Fick-Jacobs,7.8125,4.5455
+23,juvenile,Fick-Jacobs,14.8552,9.0909
+24,juvenile,Fick-Jacobs,16.3404,8.9286
+25,juvenile,Fick-Jacobs,14.8809,9.0909
+26,juvenile,Fick-Jacobs,14.4927,11.4035
+27,juvenile,Fick-Jacobs,17.6964,12.0690
+28,juvenile,Fick-Jacobs,8.5699,7.1429
+29,juvenile,Fick-Jacobs,10.5296,5.3571
+30,juvenile,Fick-Jacobs,15.4337,8.9286
+31,juvenile,Fick-Jacobs,17.0867,10.7143
+32,juvenile,Fick-Jacobs,12.3649,7.1429
+33,juvenile,Fick-Jacobs,7.4602,1.7857
+34,juvenile,Fick-Jacobs,8.9406,2.6786
+35,juvenile,Fick-Jacobs,11.1415,4.5455
+36,juvenile,Fick-Jacobs,11.6262,8.7719
+37,juvenile,Fick-Jacobs,15.4179,9.4340
+38,juvenile,Fick-Jacobs,8.7811,4.5455
+39,juvenile,Fick-Jacobs,11.2626,7.7586
+40,juvenile,Fick-Jacobs,14.3678,7.8947
+41,juvenile,Fick-Jacobs,12.3772,5.4545
+42,juvenile,Fick-Jacobs,6.3573,0.8772
+43,juvenile,Fick-Jacobs,8.7149,5.6604
+44,juvenile,Fick-Jacobs,14.5703,7.2727
+45,juvenile,Fick-Jacobs,9.1351,4.3860
+46,juvenile,Fick-Jacobs,8.6959,6.1404
+47,juvenile,Fick-Jacobs,19.6034,12.5000
+48,juvenile,Fick-Jacobs,10.8462,7.0175
+49,juvenile,Fick-Jacobs,13.0759,8.1818
+50,juvenile,Fick-Jacobs,13.8593,10.5263
+51,juvenile,Fick-Jacobs,13.6283,11.4035
+52,juvenile,Fick-Jacobs,14.4884,13.2075
+53,juvenile,Fick-Jacobs,14.7469,8.1818
+54,juvenile,Fick-Jacobs,12.0712,9.8214
+55,juvenile,Fick-Jacobs,10.9137,7.8947
+56,juvenile,Fick-Jacobs,7.5146,3.5714
+57,juvenile,Fick-Jacobs,9.5014,3.5714
+58,juvenile,Fick-Jacobs,8.3892,4.4643
+59,juvenile,Fick-Jacobs,13.6811,9.0909
+0,juvenile,Bradley,1.5103,0.0000
+1,juvenile,Bradley,3.9680,0.8929
+2,juvenile,Bradley,3.8701,1.7857
+3,juvenile,Bradley,2.5155,0.0000
+4,juvenile,Bradley,2.8220,3.5714
+5,juvenile,Bradley,1.6596,0.0000
+6,juvenile,Bradley,2.1536,0.8772
+7,juvenile,Bradley,5.2736,2.6786
+8,juvenile,Bradley,2.6274,0.8621
+9,juvenile,Bradley,1.4365,0.8475
+10,juvenile,Bradley,2.1555,0.8929
+11,juvenile,Bradley,3.7286,3.5088
+12,juvenile,Bradley,6.0620,3.5088
+13,juvenile,Bradley,4.3788,3.4483
+14,juvenile,Bradley,2.9662,0.0000
+15,juvenile,Bradley,2.3104,0.0000
+16,juvenile,Bradley,1.9209,0.8772
+17,juvenile,Bradley,2.8548,1.8519
+18,juvenile,Bradley,1.8429,0.8929
+19,juvenile,Bradley,1.7371,0.9091
+20,juvenile,Bradley,3.3241,2.5862
+21,juvenile,Bradley,3.7533,2.6316
+22,juvenile,Bradley,1.2879,0.0000
+23,juvenile,Bradley,4.6347,2.7273
+24,juvenile,Bradley,8.3364,4.4643
+25,juvenile,Bradley,3.1993,1.8182
+26,juvenile,Bradley,3.3521,2.6316
+27,juvenile,Bradley,5.2046,2.5862
+28,juvenile,Bradley,3.6738,2.6786
+29,juvenile,Bradley,1.7646,0.0000
+30,juvenile,Bradley,2.6777,1.7857
+31,juvenile,Bradley,3.4679,2.6786
+32,juvenile,Bradley,2.4201,1.7857
+33,juvenile,Bradley,2.8876,2.6786
+34,juvenile,Bradley,4.0803,0.8929
+35,juvenile,Bradley,3.6373,0.9091
+36,juvenile,Bradley,2.0155,0.0000
+37,juvenile,Bradley,2.5902,2.8302
+38,juvenile,Bradley,2.3776,0.9091
+39,juvenile,Bradley,4.0880,1.7241
+40,juvenile,Bradley,3.2266,2.6316
+41,juvenile,Bradley,3.7823,3.6364
+42,juvenile,Bradley,1.7273,0.8772
+43,juvenile,Bradley,2.3515,0.9434
+44,juvenile,Bradley,4.2920,2.7273
+45,juvenile,Bradley,4.4586,3.5088
+46,juvenile,Bradley,1.6592,0.8772
+47,juvenile,Bradley,4.4775,5.3571
+48,juvenile,Bradley,3.6208,2.6316
+49,juvenile,Bradley,5.7613,4.5455
+50,juvenile,Bradley,1.9852,0.8772
+51,juvenile,Bradley,2.5542,2.6316
+52,juvenile,Bradley,3.3702,4.7170
+53,juvenile,Bradley,1.9047,0.0000
+54,juvenile,Bradley,1.9452,0.8929
+55,juvenile,Bradley,4.4779,4.3860
+56,juvenile,Bradley,5.8743,6.2500
+57,juvenile,Bradley,3.1899,0.8929
+58,juvenile,Bradley,5.0760,3.5714
+59,juvenile,Bradley,4.4511,2.7273
+0,juvenile,Bradley FE,1.3970,0.0000
+1,juvenile,Bradley FE,3.8874,0.8929
+2,juvenile,Bradley FE,3.7429,1.7857
+3,juvenile,Bradley FE,2.4479,0.0000
+4,juvenile,Bradley FE,2.5474,3.5714
+5,juvenile,Bradley FE,1.5325,0.0000
+6,juvenile,Bradley FE,2.2248,1.7544
+7,juvenile,Bradley FE,5.1753,2.6786
+8,juvenile,Bradley FE,2.5423,0.8621
+9,juvenile,Bradley FE,1.3652,0.8475
+10,juvenile,Bradley FE,2.1477,0.8929
+11,juvenile,Bradley FE,3.6829,3.5088
+12,juvenile,Bradley FE,5.4305,1.7544
+13,juvenile,Bradley FE,4.3173,3.4483
+14,juvenile,Bradley FE,2.8157,0.0000
+15,juvenile,Bradley FE,2.1164,0.0000
+16,juvenile,Bradley FE,1.8365,0.8772
+17,juvenile,Bradley FE,2.3456,0.9259
+18,juvenile,Bradley FE,1.9282,0.8929
+19,juvenile,Bradley FE,1.5186,0.0000
+20,juvenile,Bradley FE,3.3665,2.5862
+21,juvenile,Bradley FE,3.6149,2.6316
+22,juvenile,Bradley FE,1.1959,0.0000
+23,juvenile,Bradley FE,4.6737,2.7273
+24,juvenile,Bradley FE,8.2163,4.4643
+25,juvenile,Bradley FE,2.9190,0.9091
+26,juvenile,Bradley FE,3.6989,2.6316
+27,juvenile,Bradley FE,4.9108,1.7241
+28,juvenile,Bradley FE,3.5658,2.6786
+29,juvenile,Bradley FE,1.7667,0.0000
+30,juvenile,Bradley FE,2.5502,1.7857
+31,juvenile,Bradley FE,3.1509,1.7857
+32,juvenile,Bradley FE,1.6128,0.8929
+33,juvenile,Bradley FE,2.7718,2.6786
+34,juvenile,Bradley FE,3.8846,0.8929
+35,juvenile,Bradley FE,3.5119,0.9091
+36,juvenile,Bradley FE,1.9036,0.0000
+37,juvenile,Bradley FE,2.4927,1.8868
+38,juvenile,Bradley FE,2.2468,0.9091
+39,juvenile,Bradley FE,4.0365,1.7241
+40,juvenile,Bradley FE,3.1281,2.6316
+41,juvenile,Bradley FE,3.7247,3.6364
+42,juvenile,Bradley FE,1.5829,0.8772
+43,juvenile,Bradley FE,2.3421,0.9434
+44,juvenile,Bradley FE,4.2771,2.7273
+45,juvenile,Bradley FE,4.3541,3.5088
+46,juvenile,Bradley FE,1.5250,0.8772
+47,juvenile,Bradley FE,4.6975,6.2500
+48,juvenile,Bradley FE,3.5537,2.6316
+49,juvenile,Bradley FE,5.6585,4.5455
+50,juvenile,Bradley FE,1.8342,0.8772
+51,juvenile,Bradley FE,2.5072,1.7544
+52,juvenile,Bradley FE,3.3188,3.7736
+53,juvenile,Bradley FE,1.7768,0.0000
+54,juvenile,Bradley FE,1.8813,0.8929
+55,juvenile,Bradley FE,4.9318,4.3860
+56,juvenile,Bradley FE,5.7919,6.2500
+57,juvenile,Bradley FE,3.1220,0.8929
+58,juvenile,Bradley FE,4.9409,3.5714
+59,juvenile,Bradley FE,4.3559,2.7273
+0,juvenile,one value,19.3298,6.2500
+1,juvenile,one value,17.7073,7.1429
+2,juvenile,one value,25.4588,10.7143
+3,juvenile,one value,25.8098,13.7931
+4,juvenile,one value,30.2565,12.5000
+5,juvenile,one value,23.6256,13.1579
+6,juvenile,one value,25.6013,15.7895
+7,juvenile,one value,24.6269,11.6071
+8,juvenile,one value,26.5764,13.7931
+9,juvenile,one value,18.4268,5.0847
+10,juvenile,one value,20.5698,7.1429
+11,juvenile,one value,26.6467,14.0351
+12,juvenile,one value,26.0365,13.1579
+13,juvenile,one value,20.0592,6.8966
+14,juvenile,one value,19.3492,9.0909
+15,juvenile,one value,23.0102,11.8182
+16,juvenile,one value,26.3473,12.2807
+17,juvenile,one value,26.3228,12.9630
+18,juvenile,one value,17.1866,5.3571
+19,juvenile,one value,16.2369,4.5455
+20,juvenile,one value,23.6881,8.6207
+21,juvenile,one value,25.5836,13.1579
+22,juvenile,one value,21.7006,10.0000
+23,juvenile,one value,23.1037,11.8182
+24,juvenile,one value,25.9970,13.3929
+25,juvenile,one value,23.5156,10.0000
+26,juvenile,one value,21.2620,7.8947
+27,juvenile,one value,23.1714,10.3448
+28,juvenile,one value,23.2461,12.5000
+29,juvenile,one value,19.6973,8.0357
+30,juvenile,one value,24.8601,8.9286
+31,juvenile,one value,21.6769,8.9286
+32,juvenile,one value,20.5587,8.0357
+33,juvenile,one value,20.0408,6.2500
+34,juvenile,one value,25.6863,12.5000
+35,juvenile,one value,17.5302,6.3636
+36,juvenile,one value,24.8144,11.4035
+37,juvenile,one value,22.7290,9.4340
+38,juvenile,one value,25.5534,14.5455
+39,juvenile,one value,24.9818,11.2069
+40,juvenile,one value,21.2375,7.8947
+41,juvenile,one value,27.4089,14.5455
+42,juvenile,one value,21.7850,8.7719
+43,juvenile,one value,21.8176,6.6038
+44,juvenile,one value,23.0673,6.3636
+45,juvenile,one value,18.3532,5.2632
+46,juvenile,one value,19.3620,7.8947
+47,juvenile,one value,20.9702,7.1429
+48,juvenile,one value,25.2119,14.0351
+49,juvenile,one value,19.9220,6.3636
+50,juvenile,one value,24.7986,13.1579
+51,juvenile,one value,29.2563,18.4211
+52,juvenile,one value,24.5649,10.3774
+53,juvenile,one value,20.2121,5.4545
+54,juvenile,one value,25.6429,13.3929
+55,juvenile,one value,21.5908,9.6491
+56,juvenile,one value,28.0478,16.0714
+57,juvenile,one value,21.9521,8.0357
+58,juvenile,one value,24.2683,11.6071
+59,juvenile,one value,22.1156,10.9091
+0,juvenile,network 30,1.4906,0.0000
+1,juvenile,network 30,2.3473,0.8929
+2,juvenile,network 30,2.4663,0.0000
+3,juvenile,network 30,2.2153,0.8621
+4,juvenile,network 30,2.4024,2.6786
+5,juvenile,network 30,1.6357,0.0000
+6,juvenile,network 30,1.5151,0.0000
+7,juvenile,network 30,2.8796,0.8929
+8,juvenile,network 30,2.5109,0.8621
+9,juvenile,network 30,1.3000,0.0000
+10,juvenile,network 30,1.9694,0.8929
+11,juvenile,network 30,2.9644,2.6316
+12,juvenile,network 30,6.4287,2.6316
+13,juvenile,network 30,4.1567,2.5862
+14,juvenile,network 30,2.2087,0.0000
+15,juvenile,network 30,2.0446,0.0000
+16,juvenile,network 30,1.7164,0.8772
+17,juvenile,network 30,2.3051,0.0000
+18,juvenile,network 30,1.8713,0.8929
+19,juvenile,network 30,1.4174,0.0000
+20,juvenile,network 30,3.1868,1.7241
+21,juvenile,network 30,2.3967,0.8772
+22,juvenile,network 30,1.6887,0.0000
+23,juvenile,network 30,2.1219,0.0000
+24,juvenile,network 30,6.1249,3.5714
+25,juvenile,network 30,3.4710,1.8182
+26,juvenile,network 30,2.8207,1.7544
+27,juvenile,network 30,3.9438,1.7241
+28,juvenile,network 30,3.8767,3.5714
+29,juvenile,network 30,1.7488,0.0000
+30,juvenile,network 30,2.9231,1.7857
+31,juvenile,network 30,2.6309,0.8929
+32,juvenile,network 30,1.4430,0.0000
+33,juvenile,network 30,2.0778,1.7857
+34,juvenile,network 30,2.5436,0.8929
+35,juvenile,network 30,3.7504,0.9091
+36,juvenile,network 30,2.1161,0.0000
+37,juvenile,network 30,1.8801,0.9434
+38,juvenile,network 30,2.3044,0.0000
+39,juvenile,network 30,2.9419,0.8621
+40,juvenile,network 30,3.0054,1.7544
+41,juvenile,network 30,3.6691,5.4545
+42,juvenile,network 30,1.3756,0.0000
+43,juvenile,network 30,2.7082,0.9434
+44,juvenile,network 30,6.1573,3.6364
+45,juvenile,network 30,3.5771,2.6316
+46,juvenile,network 30,1.5029,0.8772
+47,juvenile,network 30,1.8056,0.8929
+48,juvenile,network 30,2.3202,1.7544
+49,juvenile,network 30,4.3808,3.6364
+50,juvenile,network 30,1.7833,0.0000
+51,juvenile,network 30,1.9082,0.0000
+52,juvenile,network 30,2.6225,2.8302
+53,juvenile,network 30,1.7874,0.0000
+54,juvenile,network 30,1.8157,1.7857
+55,juvenile,network 30,2.3239,0.0000
+56,juvenile,network 30,3.2389,3.5714
+57,juvenile,network 30,3.2231,1.7857
+58,juvenile,network 30,3.2695,0.8929
+59,juvenile,network 30,3.1249,1.8182
+0,juvenile,network 60,1.0275,0.0000
+1,juvenile,network 60,1.3767,0.0000
+2,juvenile,network 60,1.3227,0.0000
+3,juvenile,network 60,1.5246,0.0000
+4,juvenile,network 60,1.7093,2.6786
+5,juvenile,network 60,0.9101,0.0000
+6,juvenile,network 60,0.9436,0.0000
+7,juvenile,network 60,1.2888,1.7857
+8,juvenile,network 60,1.7984,0.8621
+9,juvenile,network 60,1.1259,0.8475
+10,juvenile,network 60,1.2643,0.8929
+11,juvenile,network 60,1.8853,1.7544
+12,juvenile,network 60,2.2466,0.0000
+13,juvenile,network 60,0.8851,1.7241
+14,juvenile,network 60,1.6136,0.0000
+15,juvenile,network 60,1.1365,0.0000
+16,juvenile,network 60,1.0154,0.8772
+17,juvenile,network 60,0.9602,0.0000
+18,juvenile,network 60,0.8738,0.8929
+19,juvenile,network 60,0.7932,0.0000
+20,juvenile,network 60,2.0024,0.8621
+21,juvenile,network 60,1.6817,0.8772
+22,juvenile,network 60,0.9877,0.0000
+23,juvenile,network 60,1.3802,0.0000
+24,juvenile,network 60,3.2587,1.7857
+25,juvenile,network 60,1.9628,1.8182
+26,juvenile,network 60,1.9634,2.6316
+27,juvenile,network 60,1.2796,0.0000
+28,juvenile,network 60,2.9392,2.6786
+29,juvenile,network 60,1.1383,0.0000
+30,juvenile,network 60,1.1429,0.8929
+31,juvenile,network 60,1.6193,0.0000
+32,juvenile,network 60,0.7235,0.0000
+33,juvenile,network 60,1.2800,1.7857
+34,juvenile,network 60,1.5433,0.8929
+35,juvenile,network 60,0.9717,0.0000
+36,juvenile,network 60,1.2976,0.0000
+37,juvenile,network 60,1.1361,0.9434
+38,juvenile,network 60,1.2053,0.0000
+39,juvenile,network 60,1.7609,0.8621
+40,juvenile,network 60,1.8351,1.7544
+41,juvenile,network 60,3.1009,1.8182
+42,juvenile,network 60,0.7086,0.0000
+43,juvenile,network 60,1.3005,0.0000
+44,juvenile,network 60,2.0101,1.8182
+45,juvenile,network 60,1.2498,1.7544
+46,juvenile,network 60,0.8807,0.8772
+47,juvenile,network 60,1.0637,0.8929
+48,juvenile,network 60,1.5380,0.0000
+49,juvenile,network 60,2.6651,1.8182
+50,juvenile,network 60,1.0071,0.0000
+51,juvenile,network 60,0.9402,0.0000
+52,juvenile,network 60,1.4416,0.0000
+53,juvenile,network 60,1.0725,0.0000
+54,juvenile,network 60,1.1383,0.0000
+55,juvenile,network 60,1.0798,0.0000
+56,juvenile,network 60,3.5907,3.5714
+57,juvenile,network 60,2.3613,0.8929
+58,juvenile,network 60,2.8975,1.7857
+59,juvenile,network 60,0.9776,0.0000
+0,juvenile,network 120,0.7221,0.0000
+1,juvenile,network 120,2.0610,0.8929
+2,juvenile,network 120,1.2136,0.8929
+3,juvenile,network 120,1.1220,0.0000
+4,juvenile,network 120,1.1737,2.6786
+5,juvenile,network 120,0.7948,0.0000
+6,juvenile,network 120,0.6683,0.0000
+7,juvenile,network 120,2.6763,0.8929
+8,juvenile,network 120,1.3679,0.0000
+9,juvenile,network 120,1.1304,1.6949
+10,juvenile,network 120,0.9959,0.8929
+11,juvenile,network 120,1.5579,0.8772
+12,juvenile,network 120,1.6361,0.0000
+13,juvenile,network 120,0.6450,0.8621
+14,juvenile,network 120,1.2842,0.0000
+15,juvenile,network 120,0.7447,0.0000
+16,juvenile,network 120,0.8038,0.8772
+17,juvenile,network 120,0.7258,0.0000
+18,juvenile,network 120,0.6003,0.0000
+19,juvenile,network 120,0.7175,0.0000
+20,juvenile,network 120,1.4944,0.8621
+21,juvenile,network 120,1.2937,0.8772
+22,juvenile,network 120,0.8811,0.0000
+23,juvenile,network 120,1.2293,0.0000
+24,juvenile,network 120,1.2928,0.0000
+25,juvenile,network 120,1.3760,0.0000
+26,juvenile,network 120,1.0374,0.0000
+27,juvenile,network 120,1.0226,0.0000
+28,juvenile,network 120,2.7332,2.6786
+29,juvenile,network 120,1.0088,0.0000
+30,juvenile,network 120,1.2720,0.8929
+31,juvenile,network 120,1.2453,0.0000
+32,juvenile,network 120,0.5937,0.0000
+33,juvenile,network 120,1.3138,1.7857
+34,juvenile,network 120,1.1343,0.0000
+35,juvenile,network 120,0.7524,0.0000
+36,juvenile,network 120,1.0548,0.0000
+37,juvenile,network 120,0.7512,0.0000
+38,juvenile,network 120,0.8380,0.0000
+39,juvenile,network 120,0.9930,0.0000
+40,juvenile,network 120,1.4561,0.8772
+41,juvenile,network 120,3.4985,2.7273
+42,juvenile,network 120,0.4542,0.0000
+43,juvenile,network 120,0.9973,0.0000
+44,juvenile,network 120,1.6963,1.8182
+45,juvenile,network 120,0.9190,1.7544
+46,juvenile,network 120,0.6226,0.8772
+47,juvenile,network 120,0.6897,0.8929
+48,juvenile,network 120,1.4747,0.0000
+49,juvenile,network 120,2.4297,1.8182
+50,juvenile,network 120,3.4097,1.7544
+51,juvenile,network 120,0.7061,0.0000
+52,juvenile,network 120,0.9968,0.0000
+53,juvenile,network 120,0.7584,0.0000
+54,juvenile,network 120,0.8499,0.8929
+55,juvenile,network 120,0.8261,0.8772
+56,juvenile,network 120,3.3502,2.6786
+57,juvenile,network 120,2.0806,1.7857
+58,juvenile,network 120,2.5318,1.7857
+59,juvenile,network 120,0.7703,0.0000
+0,juvenile,tensor,0.6040,0.0000
+1,juvenile,tensor,2.1724,0.8929
+2,juvenile,tensor,1.1086,0.8929
+3,juvenile,tensor,0.9025,0.0000
+4,juvenile,tensor,0.9629,1.7857
+5,juvenile,tensor,0.8894,0.0000
+6,juvenile,tensor,0.6048,0.0000
+7,juvenile,tensor,2.7694,1.7857
+8,juvenile,tensor,1.1678,0.0000
+9,juvenile,tensor,1.0972,1.6949
+10,juvenile,tensor,0.8545,0.8929
+11,juvenile,tensor,1.4030,0.8772
+12,juvenile,tensor,1.3116,0.0000
+13,juvenile,tensor,0.5310,0.8621
+14,juvenile,tensor,1.0987,0.0000
+15,juvenile,tensor,0.6751,0.0000
+16,juvenile,tensor,0.7427,0.8772
+17,juvenile,tensor,0.6546,0.0000
+18,juvenile,tensor,0.8189,0.0000
+19,juvenile,tensor,0.6133,0.0000
+20,juvenile,tensor,1.1981,0.8621
+21,juvenile,tensor,1.0542,0.8772
+22,juvenile,tensor,1.2395,0.0000
+23,juvenile,tensor,1.1000,0.0000
+24,juvenile,tensor,1.1164,0.0000
+25,juvenile,tensor,1.0516,0.0000
+26,juvenile,tensor,0.8444,0.0000
+27,juvenile,tensor,0.9309,0.0000
+28,juvenile,tensor,2.6077,2.6786
+29,juvenile,tensor,0.6811,0.0000
+30,juvenile,tensor,1.4614,1.7857
+31,juvenile,tensor,1.0290,0.0000
+32,juvenile,tensor,0.5098,0.0000
+33,juvenile,tensor,1.2228,1.7857
+34,juvenile,tensor,0.9667,0.0000
+35,juvenile,tensor,0.6630,0.0000
+36,juvenile,tensor,0.9282,0.0000
+37,juvenile,tensor,0.5597,0.0000
+38,juvenile,tensor,0.6396,0.0000
+39,juvenile,tensor,1.6888,0.8621
+40,juvenile,tensor,1.2821,0.8772
+41,juvenile,tensor,3.3360,2.7273
+42,juvenile,tensor,0.3671,0.0000
+43,juvenile,tensor,0.8913,0.0000
+44,juvenile,tensor,1.5672,1.8182
+45,juvenile,tensor,0.7785,1.7544
+46,juvenile,tensor,0.4762,0.8772
+47,juvenile,tensor,0.5729,0.8929
+48,juvenile,tensor,1.9601,0.8772
+49,juvenile,tensor,3.4068,2.7273
+50,juvenile,tensor,3.4091,1.7544
+51,juvenile,tensor,0.6186,0.0000
+52,juvenile,tensor,0.7885,0.0000
+53,juvenile,tensor,0.5904,0.0000
+54,juvenile,tensor,0.7026,0.0000
+55,juvenile,tensor,0.6844,0.8772
+56,juvenile,tensor,3.0780,1.7857
+57,juvenile,tensor,1.8413,1.7857
+58,juvenile,tensor,2.3631,1.7857
+59,juvenile,tensor,0.7175,0.0000
+0,coin flip,Fick-Jacobs,10.6784,7.1429
+1,coin flip,Fick-Jacobs,13.5595,9.8214
+2,coin flip,Fick-Jacobs,9.6437,5.3571
+3,coin flip,Fick-Jacobs,11.1380,6.8966
+4,coin flip,Fick-Jacobs,10.7102,7.1429
+5,coin flip,Fick-Jacobs,14.1766,9.6491
+6,coin flip,Fick-Jacobs,12.8891,6.1404
+7,coin flip,Fick-Jacobs,12.4857,7.1429
+8,coin flip,Fick-Jacobs,12.7704,5.1724
+9,coin flip,Fick-Jacobs,6.8330,2.5424
+10,coin flip,Fick-Jacobs,13.6390,6.2500
+11,coin flip,Fick-Jacobs,9.5775,6.1404
+12,coin flip,Fick-Jacobs,9.0951,6.1404
+13,coin flip,Fick-Jacobs,9.5474,5.1724
+14,coin flip,Fick-Jacobs,7.2605,4.5455
+15,coin flip,Fick-Jacobs,7.7469,5.4545
+16,coin flip,Fick-Jacobs,18.6124,11.4035
+17,coin flip,Fick-Jacobs,8.4538,6.4815
+18,coin flip,Fick-Jacobs,9.2157,4.4643
+19,coin flip,Fick-Jacobs,9.9566,7.2727
+20,coin flip,Fick-Jacobs,10.5658,7.7586
+21,coin flip,Fick-Jacobs,11.5757,5.2632
+22,coin flip,Fick-Jacobs,10.1649,5.4545
+23,coin flip,Fick-Jacobs,13.6091,6.3636
+24,coin flip,Fick-Jacobs,10.2137,6.2500
+25,coin flip,Fick-Jacobs,8.4979,5.4545
+26,coin flip,Fick-Jacobs,10.5308,6.1404
+27,coin flip,Fick-Jacobs,14.0777,6.8966
+28,coin flip,Fick-Jacobs,12.3778,8.9286
+29,coin flip,Fick-Jacobs,6.8936,6.2500
+30,coin flip,Fick-Jacobs,8.2877,4.4643
+31,coin flip,Fick-Jacobs,7.7945,4.4643
+32,coin flip,Fick-Jacobs,10.3449,5.3571
+33,coin flip,Fick-Jacobs,8.5389,4.4643
+34,coin flip,Fick-Jacobs,10.7736,7.1429
+35,coin flip,Fick-Jacobs,10.9278,8.1818
+36,coin flip,Fick-Jacobs,8.3769,6.1404
+37,coin flip,Fick-Jacobs,10.9128,8.4906
+38,coin flip,Fick-Jacobs,12.7286,7.2727
+39,coin flip,Fick-Jacobs,14.5198,11.2069
+40,coin flip,Fick-Jacobs,7.8708,3.5088
+41,coin flip,Fick-Jacobs,18.5157,12.7273
+42,coin flip,Fick-Jacobs,14.3582,9.6491
+43,coin flip,Fick-Jacobs,10.4404,4.7170
+44,coin flip,Fick-Jacobs,6.5911,3.6364
+45,coin flip,Fick-Jacobs,10.8978,7.0175
+46,coin flip,Fick-Jacobs,12.7718,8.7719
+47,coin flip,Fick-Jacobs,10.7743,6.2500
+48,coin flip,Fick-Jacobs,14.1866,12.2807
+49,coin flip,Fick-Jacobs,12.1443,8.1818
+50,coin flip,Fick-Jacobs,11.6024,9.6491
+51,coin flip,Fick-Jacobs,11.2288,4.3860
+52,coin flip,Fick-Jacobs,11.9638,5.6604
+53,coin flip,Fick-Jacobs,12.0081,6.3636
+54,coin flip,Fick-Jacobs,9.4700,5.3571
+55,coin flip,Fick-Jacobs,9.0012,5.2632
+56,coin flip,Fick-Jacobs,6.1862,0.0000
+57,coin flip,Fick-Jacobs,10.7658,4.4643
+58,coin flip,Fick-Jacobs,15.1170,8.0357
+59,coin flip,Fick-Jacobs,10.9121,8.1818
+0,coin flip,Bradley,4.4767,2.6786
+1,coin flip,Bradley,3.3817,2.6786
+2,coin flip,Bradley,4.1393,3.5714
+3,coin flip,Bradley,3.8565,2.5862
+4,coin flip,Bradley,3.4762,2.6786
+5,coin flip,Bradley,8.5166,6.1404
+6,coin flip,Bradley,3.4052,2.6316
+7,coin flip,Bradley,2.0340,0.8929
+8,coin flip,Bradley,2.5447,2.5862
+9,coin flip,Bradley,1.3844,0.0000
+10,coin flip,Bradley,2.5225,0.8929
+11,coin flip,Bradley,2.9192,0.8772
+12,coin flip,Bradley,1.9516,1.7544
+13,coin flip,Bradley,4.1551,1.7241
+14,coin flip,Bradley,1.6648,0.0000
+15,coin flip,Bradley,2.5332,1.8182
+16,coin flip,Bradley,7.3455,5.2632
+17,coin flip,Bradley,1.7064,0.9259
+18,coin flip,Bradley,4.5974,1.7857
+19,coin flip,Bradley,5.0990,2.7273
+20,coin flip,Bradley,4.6867,2.5862
+21,coin flip,Bradley,4.0504,2.6316
+22,coin flip,Bradley,2.2024,0.9091
+23,coin flip,Bradley,4.4145,4.5455
+24,coin flip,Bradley,2.9926,2.6786
+25,coin flip,Bradley,2.8430,1.8182
+26,coin flip,Bradley,5.0118,4.3860
+27,coin flip,Bradley,3.8887,3.4483
+28,coin flip,Bradley,3.8858,3.5714
+29,coin flip,Bradley,1.8949,2.6786
+30,coin flip,Bradley,2.2508,0.0000
+31,coin flip,Bradley,2.4034,0.8929
+32,coin flip,Bradley,3.0326,0.8929
+33,coin flip,Bradley,3.1028,2.6786
+34,coin flip,Bradley,3.3981,1.7857
+35,coin flip,Bradley,3.0723,2.7273
+36,coin flip,Bradley,4.6138,5.2632
+37,coin flip,Bradley,4.6660,4.7170
+38,coin flip,Bradley,6.1131,3.6364
+39,coin flip,Bradley,6.3207,7.7586
+40,coin flip,Bradley,3.2106,1.7544
+41,coin flip,Bradley,4.8259,4.5455
+42,coin flip,Bradley,3.0058,1.7544
+43,coin flip,Bradley,2.9547,0.9434
+44,coin flip,Bradley,2.0288,1.8182
+45,coin flip,Bradley,2.4955,0.8772
+46,coin flip,Bradley,7.0045,3.5088
+47,coin flip,Bradley,3.9563,2.6786
+48,coin flip,Bradley,5.7151,3.5088
+49,coin flip,Bradley,5.8862,4.5455
+50,coin flip,Bradley,4.9616,3.5088
+51,coin flip,Bradley,6.0454,2.6316
+52,coin flip,Bradley,3.7012,1.8868
+53,coin flip,Bradley,4.3213,3.6364
+54,coin flip,Bradley,3.4322,1.7857
+55,coin flip,Bradley,2.7768,1.7544
+56,coin flip,Bradley,1.7528,0.8929
+57,coin flip,Bradley,3.5065,1.7857
+58,coin flip,Bradley,8.9773,5.3571
+59,coin flip,Bradley,5.2926,3.6364
+0,coin flip,Bradley FE,4.4369,2.6786
+1,coin flip,Bradley FE,3.2314,2.6786
+2,coin flip,Bradley FE,4.0471,3.5714
+3,coin flip,Bradley FE,3.8226,2.5862
+4,coin flip,Bradley FE,3.4128,2.6786
+5,coin flip,Bradley FE,8.4166,6.1404
+6,coin flip,Bradley FE,3.0432,1.7544
+7,coin flip,Bradley FE,1.9317,0.8929
+8,coin flip,Bradley FE,2.7753,2.5862
+9,coin flip,Bradley FE,1.2564,0.0000
+10,coin flip,Bradley FE,2.4690,0.0000
+11,coin flip,Bradley FE,2.8509,0.8772
+12,coin flip,Bradley FE,1.5192,0.8772
+13,coin flip,Bradley FE,3.9670,1.7241
+14,coin flip,Bradley FE,1.4473,0.0000
+15,coin flip,Bradley FE,1.7737,1.8182
+16,coin flip,Bradley FE,7.1705,5.2632
+17,coin flip,Bradley FE,1.5903,0.9259
+18,coin flip,Bradley FE,3.7239,0.8929
+19,coin flip,Bradley FE,4.8899,2.7273
+20,coin flip,Bradley FE,4.8169,2.5862
+21,coin flip,Bradley FE,3.7905,2.6316
+22,coin flip,Bradley FE,2.1197,0.9091
+23,coin flip,Bradley FE,3.3902,2.7273
+24,coin flip,Bradley FE,2.8331,2.6786
+25,coin flip,Bradley FE,2.6957,1.8182
+26,coin flip,Bradley FE,4.8181,4.3860
+27,coin flip,Bradley FE,3.6762,4.3103
+28,coin flip,Bradley FE,3.7689,3.5714
+29,coin flip,Bradley FE,1.7814,2.6786
+30,coin flip,Bradley FE,2.0333,0.0000
+31,coin flip,Bradley FE,2.3493,0.8929
+32,coin flip,Bradley FE,2.3143,0.0000
+33,coin flip,Bradley FE,3.0658,2.6786
+34,coin flip,Bradley FE,3.4438,1.7857
+35,coin flip,Bradley FE,2.8651,1.8182
+36,coin flip,Bradley FE,4.4240,4.3860
+37,coin flip,Bradley FE,4.4544,3.7736
+38,coin flip,Bradley FE,5.8633,3.6364
+39,coin flip,Bradley FE,6.0861,6.0345
+40,coin flip,Bradley FE,2.5228,2.6316
+41,coin flip,Bradley FE,4.7701,4.5455
+42,coin flip,Bradley FE,2.9625,1.7544
+43,coin flip,Bradley FE,2.7168,0.9434
+44,coin flip,Bradley FE,1.8664,1.8182
+45,coin flip,Bradley FE,2.3819,0.8772
+46,coin flip,Bradley FE,6.6635,3.5088
+47,coin flip,Bradley FE,3.8869,2.6786
+48,coin flip,Bradley FE,5.5551,3.5088
+49,coin flip,Bradley FE,5.5796,4.5455
+50,coin flip,Bradley FE,4.7074,3.5088
+51,coin flip,Bradley FE,5.9427,2.6316
+52,coin flip,Bradley FE,3.5876,1.8868
+53,coin flip,Bradley FE,4.0499,3.6364
+54,coin flip,Bradley FE,3.1062,1.7857
+55,coin flip,Bradley FE,2.7200,1.7544
+56,coin flip,Bradley FE,1.5721,0.8929
+57,coin flip,Bradley FE,3.4094,1.7857
+58,coin flip,Bradley FE,8.9293,6.2500
+59,coin flip,Bradley FE,5.1629,3.6364
+0,coin flip,one value,27.3510,11.6071
+1,coin flip,one value,30.9908,13.3929
+2,coin flip,one value,21.0309,6.2500
+3,coin flip,one value,32.0073,14.6552
+4,coin flip,one value,25.4157,9.8214
+5,coin flip,one value,28.0229,11.4035
+6,coin flip,one value,27.1854,8.7719
+7,coin flip,one value,31.9418,16.0714
+8,coin flip,one value,29.2680,13.7931
+9,coin flip,one value,25.8528,12.7119
+10,coin flip,one value,33.6182,16.0714
+11,coin flip,one value,22.8056,7.0175
+12,coin flip,one value,28.9904,13.1579
+13,coin flip,one value,22.6917,9.4828
+14,coin flip,one value,19.9184,8.1818
+15,coin flip,one value,26.6301,11.8182
+16,coin flip,one value,35.5902,17.5439
+17,coin flip,one value,25.2228,11.1111
+18,coin flip,one value,28.5562,12.5000
+19,coin flip,one value,29.0913,12.7273
+20,coin flip,one value,28.2913,13.7931
+21,coin flip,one value,33.9413,14.0351
+22,coin flip,one value,28.2114,10.0000
+23,coin flip,one value,26.4366,10.0000
+24,coin flip,one value,29.4127,16.9643
+25,coin flip,one value,25.0086,9.0909
+26,coin flip,one value,21.1268,7.0175
+27,coin flip,one value,30.6269,12.0690
+28,coin flip,one value,26.1189,9.8214
+29,coin flip,one value,31.5444,14.2857
+30,coin flip,one value,29.3631,16.0714
+31,coin flip,one value,22.4090,8.9286
+32,coin flip,one value,26.0057,9.8214
+33,coin flip,one value,24.0202,11.6071
+34,coin flip,one value,20.3370,7.1429
+35,coin flip,one value,20.2355,5.4545
+36,coin flip,one value,30.1493,11.4035
+37,coin flip,one value,22.7465,9.4340
+38,coin flip,one value,27.6974,13.6364
+39,coin flip,one value,23.7495,6.0345
+40,coin flip,one value,24.6162,8.7719
+41,coin flip,one value,29.5183,13.6364
+42,coin flip,one value,29.5185,14.9123
+43,coin flip,one value,25.1614,10.3774
+44,coin flip,one value,21.1643,7.2727
+45,coin flip,one value,36.3340,21.9298
+46,coin flip,one value,28.4019,13.1579
+47,coin flip,one value,32.8352,14.2857
+48,coin flip,one value,32.2391,17.5439
+49,coin flip,one value,24.9779,11.8182
+50,coin flip,one value,29.3082,13.1579
+51,coin flip,one value,27.3813,11.4035
+52,coin flip,one value,29.9569,15.0943
+53,coin flip,one value,23.2965,8.1818
+54,coin flip,one value,34.0629,19.6429
+55,coin flip,one value,30.2311,15.7895
+56,coin flip,one value,26.9657,9.8214
+57,coin flip,one value,26.8508,11.6071
+58,coin flip,one value,34.8790,15.1786
+59,coin flip,one value,26.8659,11.8182
+0,coin flip,network 30,3.5033,2.6786
+1,coin flip,network 30,3.7560,1.7857
+2,coin flip,network 30,2.6179,0.8929
+3,coin flip,network 30,3.0817,1.7241
+4,coin flip,network 30,2.2819,0.8929
+5,coin flip,network 30,4.7561,2.6316
+6,coin flip,network 30,1.9683,1.7544
+7,coin flip,network 30,2.0313,0.0000
+8,coin flip,network 30,2.2123,0.8621
+9,coin flip,network 30,2.1756,0.0000
+10,coin flip,network 30,2.7825,0.8929
+11,coin flip,network 30,3.2445,0.8772
+12,coin flip,network 30,2.7118,1.7544
+13,coin flip,network 30,1.5248,0.0000
+14,coin flip,network 30,4.0617,3.6364
+15,coin flip,network 30,2.7901,1.8182
+16,coin flip,network 30,6.0695,3.5088
+17,coin flip,network 30,1.4718,0.9259
+18,coin flip,network 30,1.7834,0.8929
+19,coin flip,network 30,4.1379,1.8182
+20,coin flip,network 30,2.7181,2.5862
+21,coin flip,network 30,2.9603,1.7544
+22,coin flip,network 30,2.2908,0.9091
+23,coin flip,network 30,2.4904,1.8182
+24,coin flip,network 30,2.4096,1.7857
+25,coin flip,network 30,3.5859,1.8182
+26,coin flip,network 30,4.7494,1.7544
+27,coin flip,network 30,3.7411,2.5862
+28,coin flip,network 30,3.9249,1.7857
+29,coin flip,network 30,2.2604,1.7857
+30,coin flip,network 30,2.2755,0.0000
+31,coin flip,network 30,2.6802,0.8929
+32,coin flip,network 30,2.0080,0.0000
+33,coin flip,network 30,1.4218,0.0000
+34,coin flip,network 30,2.7094,1.7857
+35,coin flip,network 30,2.8229,2.7273
+36,coin flip,network 30,4.9590,5.2632
+37,coin flip,network 30,2.3280,0.9434
+38,coin flip,network 30,7.8239,5.4545
+39,coin flip,network 30,5.3346,7.7586
+40,coin flip,network 30,3.4851,2.6316
+41,coin flip,network 30,5.0463,2.7273
+42,coin flip,network 30,2.6690,2.6316
+43,coin flip,network 30,2.8095,0.9434
+44,coin flip,network 30,1.9641,1.8182
+45,coin flip,network 30,2.6946,0.8772
+46,coin flip,network 30,6.1726,4.3860
+47,coin flip,network 30,2.9919,0.8929
+48,coin flip,network 30,5.9853,4.3860
+49,coin flip,network 30,2.5595,0.0000
+50,coin flip,network 30,3.6810,1.7544
+51,coin flip,network 30,6.0304,3.5088
+52,coin flip,network 30,3.7014,1.8868
+53,coin flip,network 30,5.8116,4.5455
+54,coin flip,network 30,2.2748,0.8929
+55,coin flip,network 30,1.8555,0.0000
+56,coin flip,network 30,2.4866,0.8929
+57,coin flip,network 30,2.7781,0.8929
+58,coin flip,network 30,8.6905,6.2500
+59,coin flip,network 30,2.6907,1.8182
+0,coin flip,network 60,1.0246,0.0000
+1,coin flip,network 60,3.4119,3.5714
+2,coin flip,network 60,1.5699,0.8929
+3,coin flip,network 60,1.2674,0.8621
+4,coin flip,network 60,1.5958,0.8929
+5,coin flip,network 60,3.0628,0.8772
+6,coin flip,network 60,1.0146,0.8772
+7,coin flip,network 60,1.2373,0.0000
+8,coin flip,network 60,1.2506,0.8621
+9,coin flip,network 60,0.9992,0.8475
+10,coin flip,network 60,1.4610,0.0000
+11,coin flip,network 60,2.3546,0.8772
+12,coin flip,network 60,1.4124,1.7544
+13,coin flip,network 60,0.9770,0.0000
+14,coin flip,network 60,1.0252,0.0000
+15,coin flip,network 60,2.1065,0.9091
+16,coin flip,network 60,4.4084,4.3860
+17,coin flip,network 60,0.9934,0.9259
+18,coin flip,network 60,1.2307,0.0000
+19,coin flip,network 60,2.4939,0.9091
+20,coin flip,network 60,1.5343,0.8621
+21,coin flip,network 60,2.4630,1.7544
+22,coin flip,network 60,1.4698,0.9091
+23,coin flip,network 60,1.3670,1.8182
+24,coin flip,network 60,1.4003,0.8929
+25,coin flip,network 60,2.3799,1.8182
+26,coin flip,network 60,1.2181,0.0000
+27,coin flip,network 60,2.6963,2.5862
+28,coin flip,network 60,2.7430,1.7857
+29,coin flip,network 60,1.6554,1.7857
+30,coin flip,network 60,1.4109,0.0000
+31,coin flip,network 60,2.0560,0.8929
+32,coin flip,network 60,1.0874,0.0000
+33,coin flip,network 60,0.8115,0.0000
+34,coin flip,network 60,1.9902,0.8929
+35,coin flip,network 60,1.9169,0.9091
+36,coin flip,network 60,3.7565,4.3860
+37,coin flip,network 60,2.2260,2.8302
+38,coin flip,network 60,2.2458,0.9091
+39,coin flip,network 60,1.8436,2.5862
+40,coin flip,network 60,1.6366,1.7544
+41,coin flip,network 60,3.4195,3.6364
+42,coin flip,network 60,1.9598,1.7544
+43,coin flip,network 60,1.5155,0.9434
+44,coin flip,network 60,0.9315,0.0000
+45,coin flip,network 60,1.8241,0.8772
+46,coin flip,network 60,4.1629,2.6316
+47,coin flip,network 60,2.1572,0.8929
+48,coin flip,network 60,2.6792,1.7544
+49,coin flip,network 60,2.3674,0.9091
+50,coin flip,network 60,2.9899,0.8772
+51,coin flip,network 60,4.2969,2.6316
+52,coin flip,network 60,1.2861,0.0000
+53,coin flip,network 60,3.8050,3.6364
+54,coin flip,network 60,1.6644,0.8929
+55,coin flip,network 60,1.3074,0.0000
+56,coin flip,network 60,1.4311,0.0000
+57,coin flip,network 60,1.8345,0.8929
+58,coin flip,network 60,6.3496,4.4643
+59,coin flip,network 60,1.7631,2.7273
+0,coin flip,network 120,0.8068,0.0000
+1,coin flip,network 120,1.6527,1.7857
+2,coin flip,network 120,1.0802,0.0000
+3,coin flip,network 120,0.8831,0.0000
+4,coin flip,network 120,1.1219,0.0000
+5,coin flip,network 120,2.4981,0.8772
+6,coin flip,network 120,0.7170,0.8772
+7,coin flip,network 120,0.8733,0.0000
+8,coin flip,network 120,0.9538,0.8621
+9,coin flip,network 120,0.7066,0.0000
+10,coin flip,network 120,1.0282,0.0000
+11,coin flip,network 120,2.1277,0.8772
+12,coin flip,network 120,0.6880,0.0000
+13,coin flip,network 120,0.7158,0.0000
+14,coin flip,network 120,0.7118,0.0000
+15,coin flip,network 120,1.9333,0.9091
+16,coin flip,network 120,1.2161,0.8772
+17,coin flip,network 120,0.7707,0.9259
+18,coin flip,network 120,0.8106,0.0000
+19,coin flip,network 120,2.0318,0.9091
+20,coin flip,network 120,1.1280,0.8621
+21,coin flip,network 120,1.8477,1.7544
+22,coin flip,network 120,1.1780,0.0000
+23,coin flip,network 120,0.9418,1.8182
+24,coin flip,network 120,3.7298,3.5714
+25,coin flip,network 120,1.9259,1.8182
+26,coin flip,network 120,0.9463,0.0000
+27,coin flip,network 120,1.9363,1.7241
+28,coin flip,network 120,1.7569,1.7857
+29,coin flip,network 120,1.2928,1.7857
+30,coin flip,network 120,0.9947,0.0000
+31,coin flip,network 120,1.6188,0.8929
+32,coin flip,network 120,0.7745,0.0000
+33,coin flip,network 120,0.6208,0.0000
+34,coin flip,network 120,1.6855,0.8929
+35,coin flip,network 120,1.4958,0.9091
+36,coin flip,network 120,2.9246,3.5088
+37,coin flip,network 120,1.4937,1.8868
+38,coin flip,network 120,1.7977,0.9091
+39,coin flip,network 120,1.4342,1.7241
+40,coin flip,network 120,1.4374,1.7544
+41,coin flip,network 120,2.2643,2.7273
+42,coin flip,network 120,1.1885,1.7544
+43,coin flip,network 120,1.7628,0.9434
+44,coin flip,network 120,0.7721,0.0000
+45,coin flip,network 120,1.3871,0.0000
+46,coin flip,network 120,3.8468,2.6316
+47,coin flip,network 120,1.7823,0.8929
+48,coin flip,network 120,2.1981,1.7544
+49,coin flip,network 120,1.5691,0.9091
+50,coin flip,network 120,2.7356,0.8772
+51,coin flip,network 120,3.9894,2.6316
+52,coin flip,network 120,0.8419,0.0000
+53,coin flip,network 120,1.8290,0.9091
+54,coin flip,network 120,2.0797,2.6786
+55,coin flip,network 120,1.0341,0.0000
+56,coin flip,network 120,1.0670,0.0000
+57,coin flip,network 120,1.5562,0.8929
+58,coin flip,network 120,4.4434,2.6786
+59,coin flip,network 120,1.5879,1.8182
+0,coin flip,tensor,2.2556,1.7857
+1,coin flip,tensor,1.4251,1.7857
+2,coin flip,tensor,0.8733,0.0000
+3,coin flip,tensor,0.6810,0.0000
+4,coin flip,tensor,0.8733,0.0000
+5,coin flip,tensor,1.4700,0.0000
+6,coin flip,tensor,0.5906,0.0000
+7,coin flip,tensor,0.7336,0.0000
+8,coin flip,tensor,0.8427,0.8621
+9,coin flip,tensor,0.5640,0.0000
+10,coin flip,tensor,0.9007,0.0000
+11,coin flip,tensor,1.9271,0.8772
+12,coin flip,tensor,0.6040,0.0000
+13,coin flip,tensor,0.5928,0.0000
+14,coin flip,tensor,0.6027,0.0000
+15,coin flip,tensor,1.9669,0.9091
+16,coin flip,tensor,0.8530,0.8772
+17,coin flip,tensor,0.6421,0.9259
+18,coin flip,tensor,0.6224,0.0000
+19,coin flip,tensor,1.7611,0.9091
+20,coin flip,tensor,1.0461,0.8621
+21,coin flip,tensor,1.4235,1.7544
+22,coin flip,tensor,1.1457,0.0000
+23,coin flip,tensor,0.7170,1.8182
+24,coin flip,tensor,3.5107,2.6786
+25,coin flip,tensor,1.8216,2.7273
+26,coin flip,tensor,0.7096,0.0000
+27,coin flip,tensor,1.6418,1.7241
+28,coin flip,tensor,0.6924,0.0000
+29,coin flip,tensor,1.0590,1.7857
+30,coin flip,tensor,0.6431,0.0000
+31,coin flip,tensor,1.2709,0.8929
+32,coin flip,tensor,0.6948,0.0000
+33,coin flip,tensor,0.5277,0.0000
+34,coin flip,tensor,1.4781,0.8929
+35,coin flip,tensor,1.2149,0.9091
+36,coin flip,tensor,0.7058,1.7544
+37,coin flip,tensor,1.2093,1.8868
+38,coin flip,tensor,1.5658,0.0000
+39,coin flip,tensor,1.1747,1.7241
+40,coin flip,tensor,1.3552,1.7544
+41,coin flip,tensor,1.2050,0.9091
+42,coin flip,tensor,0.4668,0.0000
+43,coin flip,tensor,2.8847,1.8868
+44,coin flip,tensor,0.6688,0.0000
+45,coin flip,tensor,1.0858,0.0000
+46,coin flip,tensor,3.0776,1.7544
+47,coin flip,tensor,1.5760,0.8929
+48,coin flip,tensor,1.8762,0.8772
+49,coin flip,tensor,1.4022,0.9091
+50,coin flip,tensor,2.6026,0.8772
+51,coin flip,tensor,3.5638,2.6316
+52,coin flip,tensor,0.7002,0.0000
+53,coin flip,tensor,0.7526,0.9091
+54,coin flip,tensor,2.0747,2.6786
+55,coin flip,tensor,0.8619,0.0000
+56,coin flip,tensor,0.8623,0.0000
+57,coin flip,tensor,1.3159,0.0000
+58,coin flip,tensor,3.5487,1.7857
+59,coin flip,tensor,1.3973,0.9091
+0,nearly uniform,Fick-Jacobs,8.7311,2.6786
+1,nearly uniform,Fick-Jacobs,14.7030,11.6071
+2,nearly uniform,Fick-Jacobs,11.2786,6.2500
+3,nearly uniform,Fick-Jacobs,12.8325,10.3448
+4,nearly uniform,Fick-Jacobs,16.4964,12.5000
+5,nearly uniform,Fick-Jacobs,11.8937,7.0175
+6,nearly uniform,Fick-Jacobs,11.3620,6.1404
+7,nearly uniform,Fick-Jacobs,14.3987,9.8214
+8,nearly uniform,Fick-Jacobs,12.9094,8.6207
+9,nearly uniform,Fick-Jacobs,8.3776,5.0847
+10,nearly uniform,Fick-Jacobs,10.1077,5.3571
+11,nearly uniform,Fick-Jacobs,13.1430,7.8947
+12,nearly uniform,Fick-Jacobs,10.9070,7.0175
+13,nearly uniform,Fick-Jacobs,16.6279,11.2069
+14,nearly uniform,Fick-Jacobs,12.2807,5.4545
+15,nearly uniform,Fick-Jacobs,13.5537,9.0909
+16,nearly uniform,Fick-Jacobs,11.2401,7.0175
+17,nearly uniform,Fick-Jacobs,9.1785,5.5556
+18,nearly uniform,Fick-Jacobs,13.8168,9.8214
+19,nearly uniform,Fick-Jacobs,10.5117,4.5455
+20,nearly uniform,Fick-Jacobs,8.5695,2.5862
+21,nearly uniform,Fick-Jacobs,14.3062,7.8947
+22,nearly uniform,Fick-Jacobs,10.2839,7.2727
+23,nearly uniform,Fick-Jacobs,9.1437,1.8182
+24,nearly uniform,Fick-Jacobs,8.3646,4.4643
+25,nearly uniform,Fick-Jacobs,16.1190,10.9091
+26,nearly uniform,Fick-Jacobs,11.1769,5.2632
+27,nearly uniform,Fick-Jacobs,15.7133,10.3448
+28,nearly uniform,Fick-Jacobs,11.6077,7.1429
+29,nearly uniform,Fick-Jacobs,12.8645,8.9286
+30,nearly uniform,Fick-Jacobs,11.2759,5.3571
+31,nearly uniform,Fick-Jacobs,13.8831,8.0357
+32,nearly uniform,Fick-Jacobs,16.0537,11.6071
+33,nearly uniform,Fick-Jacobs,14.2476,10.7143
+34,nearly uniform,Fick-Jacobs,19.2898,14.2857
+35,nearly uniform,Fick-Jacobs,7.0545,3.6364
+36,nearly uniform,Fick-Jacobs,9.0893,7.8947
+37,nearly uniform,Fick-Jacobs,19.1950,13.2075
+38,nearly uniform,Fick-Jacobs,6.2960,1.8182
+39,nearly uniform,Fick-Jacobs,10.4946,7.7586
+40,nearly uniform,Fick-Jacobs,16.3635,11.4035
+41,nearly uniform,Fick-Jacobs,13.2247,9.0909
+42,nearly uniform,Fick-Jacobs,12.9256,8.7719
+43,nearly uniform,Fick-Jacobs,10.9470,7.5472
+44,nearly uniform,Fick-Jacobs,9.5330,6.3636
+45,nearly uniform,Fick-Jacobs,13.1285,9.6491
+46,nearly uniform,Fick-Jacobs,6.4197,2.6316
+47,nearly uniform,Fick-Jacobs,14.9090,8.9286
+48,nearly uniform,Fick-Jacobs,9.4998,6.1404
+49,nearly uniform,Fick-Jacobs,10.5451,5.4545
+50,nearly uniform,Fick-Jacobs,14.6067,11.4035
+51,nearly uniform,Fick-Jacobs,12.8076,8.7719
+52,nearly uniform,Fick-Jacobs,9.9643,5.6604
+53,nearly uniform,Fick-Jacobs,14.7736,10.0000
+54,nearly uniform,Fick-Jacobs,11.2244,7.1429
+55,nearly uniform,Fick-Jacobs,14.2537,10.5263
+56,nearly uniform,Fick-Jacobs,10.8479,4.4643
+57,nearly uniform,Fick-Jacobs,11.6689,8.0357
+58,nearly uniform,Fick-Jacobs,11.1002,5.3571
+59,nearly uniform,Fick-Jacobs,7.2889,3.6364
+0,nearly uniform,Bradley,1.5696,0.0000
+1,nearly uniform,Bradley,1.8796,0.8929
+2,nearly uniform,Bradley,3.7711,2.6786
+3,nearly uniform,Bradley,3.7964,2.5862
+4,nearly uniform,Bradley,4.5619,2.6786
+5,nearly uniform,Bradley,2.8886,2.6316
+6,nearly uniform,Bradley,2.4432,1.7544
+7,nearly uniform,Bradley,5.6387,5.3571
+8,nearly uniform,Bradley,3.7414,0.8621
+9,nearly uniform,Bradley,3.3796,1.6949
+10,nearly uniform,Bradley,1.8478,1.7857
+11,nearly uniform,Bradley,2.2258,1.7544
+12,nearly uniform,Bradley,2.6484,1.7544
+13,nearly uniform,Bradley,2.2195,1.7241
+14,nearly uniform,Bradley,3.8279,1.8182
+15,nearly uniform,Bradley,3.1430,2.7273
+16,nearly uniform,Bradley,3.2923,1.7544
+17,nearly uniform,Bradley,4.8358,2.7778
+18,nearly uniform,Bradley,3.7466,2.6786
+19,nearly uniform,Bradley,1.4807,0.0000
+20,nearly uniform,Bradley,1.9446,1.7241
+21,nearly uniform,Bradley,2.7206,0.0000
+22,nearly uniform,Bradley,2.2294,2.7273
+23,nearly uniform,Bradley,1.7712,0.0000
+24,nearly uniform,Bradley,3.4407,2.6786
+25,nearly uniform,Bradley,5.7785,3.6364
+26,nearly uniform,Bradley,1.9541,0.8772
+27,nearly uniform,Bradley,3.4961,3.4483
+28,nearly uniform,Bradley,1.9134,1.7857
+29,nearly uniform,Bradley,4.1087,4.4643
+30,nearly uniform,Bradley,2.3446,2.6786
+31,nearly uniform,Bradley,3.4403,2.6786
+32,nearly uniform,Bradley,6.3407,3.5714
+33,nearly uniform,Bradley,1.9600,0.0000
+34,nearly uniform,Bradley,4.5587,4.4643
+35,nearly uniform,Bradley,2.1778,1.8182
+36,nearly uniform,Bradley,1.7927,0.8772
+37,nearly uniform,Bradley,1.5936,0.9434
+38,nearly uniform,Bradley,2.7394,1.8182
+39,nearly uniform,Bradley,2.0939,0.8621
+40,nearly uniform,Bradley,5.4595,5.2632
+41,nearly uniform,Bradley,3.4049,2.7273
+42,nearly uniform,Bradley,3.4840,4.3860
+43,nearly uniform,Bradley,5.2264,4.7170
+44,nearly uniform,Bradley,1.7879,0.9091
+45,nearly uniform,Bradley,1.1734,0.0000
+46,nearly uniform,Bradley,2.9863,0.8772
+47,nearly uniform,Bradley,2.0620,3.5714
+48,nearly uniform,Bradley,2.8701,1.7544
+49,nearly uniform,Bradley,4.4053,3.6364
+50,nearly uniform,Bradley,4.5858,3.5088
+51,nearly uniform,Bradley,1.9130,0.8772
+52,nearly uniform,Bradley,2.5115,1.8868
+53,nearly uniform,Bradley,4.6096,1.8182
+54,nearly uniform,Bradley,3.4600,1.7857
+55,nearly uniform,Bradley,1.3776,0.0000
+56,nearly uniform,Bradley,4.0830,3.5714
+57,nearly uniform,Bradley,1.3473,0.0000
+58,nearly uniform,Bradley,2.2501,1.7857
+59,nearly uniform,Bradley,2.1966,0.0000
+0,nearly uniform,Bradley FE,1.3620,0.0000
+1,nearly uniform,Bradley FE,1.7450,0.8929
+2,nearly uniform,Bradley FE,3.1827,2.6786
+3,nearly uniform,Bradley FE,3.6064,2.5862
+4,nearly uniform,Bradley FE,4.4831,2.6786
+5,nearly uniform,Bradley FE,2.6962,2.6316
+6,nearly uniform,Bradley FE,2.3133,0.8772
+7,nearly uniform,Bradley FE,5.3350,4.4643
+8,nearly uniform,Bradley FE,3.6946,0.8621
+9,nearly uniform,Bradley FE,3.2251,1.6949
+10,nearly uniform,Bradley FE,1.7222,1.7857
+11,nearly uniform,Bradley FE,2.0168,1.7544
+12,nearly uniform,Bradley FE,2.4873,1.7544
+13,nearly uniform,Bradley FE,2.1111,1.7241
+14,nearly uniform,Bradley FE,3.7252,1.8182
+15,nearly uniform,Bradley FE,2.8992,2.7273
+16,nearly uniform,Bradley FE,3.2451,1.7544
+17,nearly uniform,Bradley FE,4.6671,2.7778
+18,nearly uniform,Bradley FE,3.5976,2.6786
+19,nearly uniform,Bradley FE,1.3910,0.0000
+20,nearly uniform,Bradley FE,1.7481,1.7241
+21,nearly uniform,Bradley FE,2.5717,0.0000
+22,nearly uniform,Bradley FE,2.1271,2.7273
+23,nearly uniform,Bradley FE,1.6183,0.0000
+24,nearly uniform,Bradley FE,3.3820,2.6786
+25,nearly uniform,Bradley FE,5.6415,3.6364
+26,nearly uniform,Bradley FE,1.8765,1.7544
+27,nearly uniform,Bradley FE,3.3730,3.4483
+28,nearly uniform,Bradley FE,1.8356,0.8929
+29,nearly uniform,Bradley FE,4.0548,4.4643
+30,nearly uniform,Bradley FE,2.1424,2.6786
+31,nearly uniform,Bradley FE,3.1427,2.6786
+32,nearly uniform,Bradley FE,6.8136,3.5714
+33,nearly uniform,Bradley FE,1.9751,0.0000
+34,nearly uniform,Bradley FE,4.5894,4.4643
+35,nearly uniform,Bradley FE,2.0264,1.8182
+36,nearly uniform,Bradley FE,1.7026,0.8772
+37,nearly uniform,Bradley FE,1.5533,1.8868
+38,nearly uniform,Bradley FE,2.6758,1.8182
+39,nearly uniform,Bradley FE,1.9991,0.8621
+40,nearly uniform,Bradley FE,5.1063,4.3860
+41,nearly uniform,Bradley FE,3.2250,1.8182
+42,nearly uniform,Bradley FE,2.9312,4.3860
+43,nearly uniform,Bradley FE,5.0943,4.7170
+44,nearly uniform,Bradley FE,1.6574,0.9091
+45,nearly uniform,Bradley FE,1.0602,0.0000
+46,nearly uniform,Bradley FE,2.9122,0.8772
+47,nearly uniform,Bradley FE,2.0277,2.6786
+48,nearly uniform,Bradley FE,2.6450,1.7544
+49,nearly uniform,Bradley FE,4.2438,2.7273
+50,nearly uniform,Bradley FE,4.3980,3.5088
+51,nearly uniform,Bradley FE,1.8213,0.8772
+52,nearly uniform,Bradley FE,2.4545,1.8868
+53,nearly uniform,Bradley FE,4.3472,1.8182
+54,nearly uniform,Bradley FE,3.0092,1.7857
+55,nearly uniform,Bradley FE,1.2963,0.0000
+56,nearly uniform,Bradley FE,4.0106,3.5714
+57,nearly uniform,Bradley FE,1.2579,0.0000
+58,nearly uniform,Bradley FE,2.1320,1.7857
+59,nearly uniform,Bradley FE,2.1026,0.9091
+0,nearly uniform,one value,20.1349,8.0357
+1,nearly uniform,one value,20.6978,9.8214
+2,nearly uniform,one value,16.2429,2.6786
+3,nearly uniform,one value,19.8404,9.4828
+4,nearly uniform,one value,20.5896,8.9286
+5,nearly uniform,one value,18.2642,7.0175
+6,nearly uniform,one value,18.6009,8.7719
+7,nearly uniform,one value,27.6855,15.1786
+8,nearly uniform,one value,19.5438,6.8966
+9,nearly uniform,one value,21.9785,11.8644
+10,nearly uniform,one value,19.5990,8.0357
+11,nearly uniform,one value,16.5866,4.3860
+12,nearly uniform,one value,22.7257,12.2807
+13,nearly uniform,one value,21.3420,7.7586
+14,nearly uniform,one value,18.5715,6.3636
+15,nearly uniform,one value,23.1895,9.0909
+16,nearly uniform,one value,19.1386,7.0175
+17,nearly uniform,one value,17.4901,6.4815
+18,nearly uniform,one value,17.5953,3.5714
+19,nearly uniform,one value,20.1588,8.1818
+20,nearly uniform,one value,19.5988,5.1724
+21,nearly uniform,one value,19.9301,7.8947
+22,nearly uniform,one value,20.8443,7.2727
+23,nearly uniform,one value,18.3254,4.5455
+24,nearly uniform,one value,16.8907,4.4643
+25,nearly uniform,one value,22.2240,10.9091
+26,nearly uniform,one value,24.9563,10.5263
+27,nearly uniform,one value,23.6463,9.4828
+28,nearly uniform,one value,17.9337,7.1429
+29,nearly uniform,one value,21.7442,10.7143
+30,nearly uniform,one value,19.7742,5.3571
+31,nearly uniform,one value,19.9479,2.6786
+32,nearly uniform,one value,22.2888,9.8214
+33,nearly uniform,one value,23.5082,13.3929
+34,nearly uniform,one value,26.5533,15.1786
+35,nearly uniform,one value,16.7782,5.4545
+36,nearly uniform,one value,16.8613,5.2632
+37,nearly uniform,one value,25.7825,11.3208
+38,nearly uniform,one value,18.4136,8.1818
+39,nearly uniform,one value,19.9372,9.4828
+40,nearly uniform,one value,20.6833,8.7719
+41,nearly uniform,one value,20.2481,10.0000
+42,nearly uniform,one value,27.8481,14.0351
+43,nearly uniform,one value,16.9602,5.6604
+44,nearly uniform,one value,21.3432,9.0909
+45,nearly uniform,one value,20.0046,7.8947
+46,nearly uniform,one value,16.9766,7.8947
+47,nearly uniform,one value,32.5991,18.7500
+48,nearly uniform,one value,13.2366,0.8772
+49,nearly uniform,one value,23.8683,10.9091
+50,nearly uniform,one value,19.3161,8.7719
+51,nearly uniform,one value,22.6240,12.2807
+52,nearly uniform,one value,17.0407,5.6604
+53,nearly uniform,one value,21.1276,8.1818
+54,nearly uniform,one value,16.9900,5.3571
+55,nearly uniform,one value,20.3533,10.5263
+56,nearly uniform,one value,20.2587,6.2500
+57,nearly uniform,one value,21.9315,9.8214
+58,nearly uniform,one value,22.1920,8.9286
+59,nearly uniform,one value,19.3327,10.0000
+0,nearly uniform,network 30,2.9204,0.8929
+1,nearly uniform,network 30,1.6177,0.8929
+2,nearly uniform,network 30,3.2299,2.6786
+3,nearly uniform,network 30,3.5920,1.7241
+4,nearly uniform,network 30,4.5589,2.6786
+5,nearly uniform,network 30,2.9081,1.7544
+6,nearly uniform,network 30,1.9413,0.0000
+7,nearly uniform,network 30,5.0683,3.5714
+8,nearly uniform,network 30,2.5707,1.7241
+9,nearly uniform,network 30,3.5791,1.6949
+10,nearly uniform,network 30,1.7936,0.0000
+11,nearly uniform,network 30,1.9992,0.0000
+12,nearly uniform,network 30,1.5046,0.0000
+13,nearly uniform,network 30,1.8704,0.8621
+14,nearly uniform,network 30,5.1711,2.7273
+15,nearly uniform,network 30,3.1885,3.6364
+16,nearly uniform,network 30,2.0931,0.8772
+17,nearly uniform,network 30,3.7512,2.7778
+18,nearly uniform,network 30,1.9773,0.0000
+19,nearly uniform,network 30,1.5186,0.0000
+20,nearly uniform,network 30,1.7056,0.0000
+21,nearly uniform,network 30,2.4823,0.0000
+22,nearly uniform,network 30,2.3449,1.8182
+23,nearly uniform,network 30,1.6451,0.0000
+24,nearly uniform,network 30,3.2632,1.7857
+25,nearly uniform,network 30,5.0932,3.6364
+26,nearly uniform,network 30,1.4538,0.0000
+27,nearly uniform,network 30,3.3240,1.7241
+28,nearly uniform,network 30,1.5120,0.8929
+29,nearly uniform,network 30,3.7064,2.6786
+30,nearly uniform,network 30,1.3494,0.0000
+31,nearly uniform,network 30,3.1521,2.6786
+32,nearly uniform,network 30,4.5277,2.6786
+33,nearly uniform,network 30,1.4600,0.8929
+34,nearly uniform,network 30,3.4131,1.7857
+35,nearly uniform,network 30,2.2166,0.9091
+36,nearly uniform,network 30,1.5734,0.8772
+37,nearly uniform,network 30,1.9205,0.9434
+38,nearly uniform,network 30,2.3043,0.9091
+39,nearly uniform,network 30,2.4203,0.8621
+40,nearly uniform,network 30,5.6534,4.3860
+41,nearly uniform,network 30,2.0741,1.8182
+42,nearly uniform,network 30,5.7912,5.2632
+43,nearly uniform,network 30,4.3506,3.7736
+44,nearly uniform,network 30,2.0053,0.9091
+45,nearly uniform,network 30,1.3414,0.0000
+46,nearly uniform,network 30,3.0258,0.8772
+47,nearly uniform,network 30,2.2325,2.6786
+48,nearly uniform,network 30,1.9727,0.0000
+49,nearly uniform,network 30,1.9839,0.9091
+50,nearly uniform,network 30,4.5993,3.5088
+51,nearly uniform,network 30,3.8979,2.6316
+52,nearly uniform,network 30,2.9482,1.8868
+53,nearly uniform,network 30,3.1750,1.8182
+54,nearly uniform,network 30,4.4119,2.6786
+55,nearly uniform,network 30,2.6987,0.8772
+56,nearly uniform,network 30,3.9138,1.7857
+57,nearly uniform,network 30,1.3833,0.0000
+58,nearly uniform,network 30,1.9575,0.0000
+59,nearly uniform,network 30,3.0907,1.8182
+0,nearly uniform,network 60,0.9154,0.8929
+1,nearly uniform,network 60,0.8012,0.8929
+2,nearly uniform,network 60,2.2966,0.8929
+3,nearly uniform,network 60,1.1378,0.8621
+4,nearly uniform,network 60,0.7546,0.0000
+5,nearly uniform,network 60,2.0893,1.7544
+6,nearly uniform,network 60,1.4604,0.0000
+7,nearly uniform,network 60,2.7657,3.5714
+8,nearly uniform,network 60,1.4347,0.0000
+9,nearly uniform,network 60,1.4464,0.0000
+10,nearly uniform,network 60,0.9473,0.0000
+11,nearly uniform,network 60,0.8629,0.0000
+12,nearly uniform,network 60,1.0321,0.0000
+13,nearly uniform,network 60,1.0689,0.0000
+14,nearly uniform,network 60,3.5929,1.8182
+15,nearly uniform,network 60,1.8246,1.8182
+16,nearly uniform,network 60,1.2361,0.8772
+17,nearly uniform,network 60,2.3018,0.9259
+18,nearly uniform,network 60,1.1829,0.0000
+19,nearly uniform,network 60,1.0471,0.0000
+20,nearly uniform,network 60,0.9802,0.0000
+21,nearly uniform,network 60,2.1388,0.0000
+22,nearly uniform,network 60,1.0831,0.9091
+23,nearly uniform,network 60,0.9335,0.0000
+24,nearly uniform,network 60,1.0782,0.8929
+25,nearly uniform,network 60,2.5119,1.8182
+26,nearly uniform,network 60,0.8200,1.7544
+27,nearly uniform,network 60,1.8315,0.8621
+28,nearly uniform,network 60,0.9377,0.0000
+29,nearly uniform,network 60,0.9572,0.8929
+30,nearly uniform,network 60,1.0119,0.0000
+31,nearly uniform,network 60,1.9061,1.7857
+32,nearly uniform,network 60,2.4921,0.8929
+33,nearly uniform,network 60,0.8637,0.0000
+34,nearly uniform,network 60,1.9079,0.8929
+35,nearly uniform,network 60,1.4379,0.9091
+36,nearly uniform,network 60,0.9943,0.8772
+37,nearly uniform,network 60,1.0074,0.9434
+38,nearly uniform,network 60,1.3612,0.9091
+39,nearly uniform,network 60,2.8368,1.7241
+40,nearly uniform,network 60,2.5233,0.8772
+41,nearly uniform,network 60,1.6204,0.9091
+42,nearly uniform,network 60,3.0767,4.3860
+43,nearly uniform,network 60,2.3368,1.8868
+44,nearly uniform,network 60,1.4667,0.9091
+45,nearly uniform,network 60,0.8090,0.0000
+46,nearly uniform,network 60,1.4108,0.0000
+47,nearly uniform,network 60,1.0425,1.7857
+48,nearly uniform,network 60,0.9923,0.0000
+49,nearly uniform,network 60,1.6739,0.9091
+50,nearly uniform,network 60,3.6429,2.6316
+51,nearly uniform,network 60,1.1117,0.8772
+52,nearly uniform,network 60,1.9134,1.8868
+53,nearly uniform,network 60,2.1266,1.8182
+54,nearly uniform,network 60,1.0514,0.0000
+55,nearly uniform,network 60,0.9107,0.0000
+56,nearly uniform,network 60,1.1143,0.8929
+57,nearly uniform,network 60,0.8752,0.0000
+58,nearly uniform,network 60,1.1488,0.0000
+59,nearly uniform,network 60,2.0073,1.8182
+0,nearly uniform,network 120,0.6245,0.0000
+1,nearly uniform,network 120,0.5378,0.0000
+2,nearly uniform,network 120,0.9475,0.0000
+3,nearly uniform,network 120,1.7778,1.7241
+4,nearly uniform,network 120,0.5693,0.0000
+5,nearly uniform,network 120,1.7344,0.8772
+6,nearly uniform,network 120,1.0634,0.0000
+7,nearly uniform,network 120,2.3221,3.5714
+8,nearly uniform,network 120,0.8323,0.0000
+9,nearly uniform,network 120,0.7269,0.0000
+10,nearly uniform,network 120,0.8286,0.0000
+11,nearly uniform,network 120,0.7063,0.0000
+12,nearly uniform,network 120,0.7225,0.0000
+13,nearly uniform,network 120,0.7072,0.0000
+14,nearly uniform,network 120,1.9304,0.9091
+15,nearly uniform,network 120,1.1917,0.9091
+16,nearly uniform,network 120,0.9996,0.8772
+17,nearly uniform,network 120,1.3860,0.9259
+18,nearly uniform,network 120,0.9343,0.0000
+19,nearly uniform,network 120,0.8779,0.9091
+20,nearly uniform,network 120,0.6885,0.0000
+21,nearly uniform,network 120,1.8568,0.0000
+22,nearly uniform,network 120,0.9606,0.9091
+23,nearly uniform,network 120,0.6611,0.0000
+24,nearly uniform,network 120,0.9249,0.8929
+25,nearly uniform,network 120,0.9131,0.0000
+26,nearly uniform,network 120,0.6713,1.7544
+27,nearly uniform,network 120,0.8028,0.0000
+28,nearly uniform,network 120,0.6471,0.0000
+29,nearly uniform,network 120,0.8370,0.0000
+30,nearly uniform,network 120,0.8382,0.0000
+31,nearly uniform,network 120,1.5510,1.7857
+32,nearly uniform,network 120,1.3713,0.0000
+33,nearly uniform,network 120,0.5593,0.0000
+34,nearly uniform,network 120,1.5483,0.8929
+35,nearly uniform,network 120,1.1076,0.9091
+36,nearly uniform,network 120,0.7488,0.8772
+37,nearly uniform,network 120,0.8075,0.9434
+38,nearly uniform,network 120,1.0054,0.9091
+39,nearly uniform,network 120,2.5636,1.7241
+40,nearly uniform,network 120,2.0706,0.8772
+41,nearly uniform,network 120,1.3772,0.9091
+42,nearly uniform,network 120,1.1925,0.8772
+43,nearly uniform,network 120,0.9154,0.0000
+44,nearly uniform,network 120,1.1326,0.9091
+45,nearly uniform,network 120,2.4589,0.8772
+46,nearly uniform,network 120,1.2918,0.0000
+47,nearly uniform,network 120,0.7963,0.8929
+48,nearly uniform,network 120,0.6636,0.0000
+49,nearly uniform,network 120,1.5102,0.9091
+50,nearly uniform,network 120,0.9766,0.8772
+51,nearly uniform,network 120,0.9390,0.0000
+52,nearly uniform,network 120,1.5752,1.8868
+53,nearly uniform,network 120,0.9045,0.0000
+54,nearly uniform,network 120,2.6519,2.6786
+55,nearly uniform,network 120,0.7281,0.0000
+56,nearly uniform,network 120,0.8370,0.8929
+57,nearly uniform,network 120,0.6481,0.0000
+58,nearly uniform,network 120,0.7626,0.0000
+59,nearly uniform,network 120,3.1346,3.6364
+0,nearly uniform,tensor,0.4933,0.8929
+1,nearly uniform,tensor,0.4933,0.0000
+2,nearly uniform,tensor,0.8710,0.0000
+3,nearly uniform,tensor,0.7929,0.8621
+4,nearly uniform,tensor,0.4679,0.0000
+5,nearly uniform,tensor,1.4722,0.8772
+6,nearly uniform,tensor,1.0002,0.0000
+7,nearly uniform,tensor,1.2040,0.8929
+8,nearly uniform,tensor,0.8598,0.0000
+9,nearly uniform,tensor,0.6576,0.0000
+10,nearly uniform,tensor,0.7962,0.0000
+11,nearly uniform,tensor,0.6209,0.0000
+12,nearly uniform,tensor,0.6783,0.0000
+13,nearly uniform,tensor,0.7063,0.8621
+14,nearly uniform,tensor,1.5354,0.9091
+15,nearly uniform,tensor,1.5439,1.8182
+16,nearly uniform,tensor,1.0644,1.7544
+17,nearly uniform,tensor,1.5138,0.9259
+18,nearly uniform,tensor,1.2973,0.0000
+19,nearly uniform,tensor,0.7782,0.0000
+20,nearly uniform,tensor,0.6352,0.0000
+21,nearly uniform,tensor,1.7571,0.0000
+22,nearly uniform,tensor,0.8819,0.0000
+23,nearly uniform,tensor,0.4877,0.0000
+24,nearly uniform,tensor,1.3315,0.8929
+25,nearly uniform,tensor,1.3209,0.0000
+26,nearly uniform,tensor,0.8839,1.7544
+27,nearly uniform,tensor,0.6349,0.0000
+28,nearly uniform,tensor,0.6676,0.0000
+29,nearly uniform,tensor,0.7285,0.0000
+30,nearly uniform,tensor,0.7845,0.8929
+31,nearly uniform,tensor,1.3245,1.7857
+32,nearly uniform,tensor,1.4859,0.0000
+33,nearly uniform,tensor,0.4529,0.0000
+34,nearly uniform,tensor,1.1930,1.7857
+35,nearly uniform,tensor,0.9388,0.9091
+36,nearly uniform,tensor,0.7959,0.8772
+37,nearly uniform,tensor,0.6275,0.9434
+38,nearly uniform,tensor,1.0016,0.9091
+39,nearly uniform,tensor,0.8662,0.0000
+40,nearly uniform,tensor,1.8299,0.0000
+41,nearly uniform,tensor,1.7568,1.8182
+42,nearly uniform,tensor,1.0383,0.0000
+43,nearly uniform,tensor,0.6768,0.0000
+44,nearly uniform,tensor,0.7750,0.9091
+45,nearly uniform,tensor,0.5805,0.0000
+46,nearly uniform,tensor,1.0592,0.0000
+47,nearly uniform,tensor,0.6991,1.7857
+48,nearly uniform,tensor,0.5253,0.0000
+49,nearly uniform,tensor,3.6873,3.6364
+50,nearly uniform,tensor,0.6812,0.0000
+51,nearly uniform,tensor,0.7994,0.0000
+52,nearly uniform,tensor,1.4181,1.8868
+53,nearly uniform,tensor,0.9329,0.0000
+54,nearly uniform,tensor,1.0137,0.8929
+55,nearly uniform,tensor,0.6719,0.0000
+56,nearly uniform,tensor,0.7599,0.8929
+57,nearly uniform,tensor,0.5433,0.0000
+58,nearly uniform,tensor,0.6372,0.0000
+59,nearly uniform,tensor,1.1409,0.9091

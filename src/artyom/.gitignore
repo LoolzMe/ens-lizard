@@ -1,0 +1,10 @@
+# results of the simulations (4.7 GB) and the programs of the authors; see README.md
+runs/*
+third_party/
+# two small input files that the programs need
+!runs/real_lizard/
+runs/real_lizard/*
+!runs/real_lizard/colour_conversion.npz
+!runs/random_lizards/
+runs/random_lizards/*
+!runs/random_lizards/one_value.json
